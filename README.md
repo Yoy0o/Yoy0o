@@ -80,14 +80,14 @@
 
 | 仓库 | ★ | ⑂ | 近 14 天浏览 | 近 14 天克隆 | 累计浏览 | 下载 | 近 30 天浏览 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| [hydrosim-web](https://github.com/Yoy0o/hydrosim-web) | 2 | 0 | 145 / 31 | 145 / 79 | 145 | 0 | <img src="stats/charts/repo-hydrosim-web.svg" width="120" height="28" alt="hydrosim-web 近 30 天浏览趋势"> |
-| [TerraView](https://github.com/Yoy0o/TerraView) | 1 | 1 | 106 / 14 | 197 / 73 | 142 | 344 | <img src="stats/charts/repo-TerraView.svg" width="120" height="28" alt="TerraView 近 30 天浏览趋势"> |
-| [Baton](https://github.com/Yoy0o/Baton) | 0 | 0 | 5 / 1 | 79 / 33 | 23 | 0 | <img src="stats/charts/repo-Baton.svg" width="120" height="28" alt="Baton 近 30 天浏览趋势"> |
-| [ENCBridge](https://github.com/Yoy0o/ENCBridge) | 0 | 0 | 2 / 1 | 27 / 17 | 2 | 0 | <img src="stats/charts/repo-ENCBridge.svg" width="120" height="28" alt="ENCBridge 近 30 天浏览趋势"> |
+| [TerraView](https://github.com/Yoy0o/TerraView) | 1 | 1 | 142 / 25 | 199 / 83 | 178 | 349 | <img src="stats/charts/repo-TerraView.svg" width="120" height="28" alt="TerraView 近 30 天浏览趋势"> |
+| [hydrosim-web](https://github.com/Yoy0o/hydrosim-web) | 2 | 0 | 139 / 34 | 94 / 57 | 158 | 0 | <img src="stats/charts/repo-hydrosim-web.svg" width="120" height="28" alt="hydrosim-web 近 30 天浏览趋势"> |
+| [ENCBridge](https://github.com/Yoy0o/ENCBridge) | 0 | 0 | 8 / 1 | 28 / 18 | 8 | 0 | <img src="stats/charts/repo-ENCBridge.svg" width="120" height="28" alt="ENCBridge 近 30 天浏览趋势"> |
+| [Baton](https://github.com/Yoy0o/Baton) | 0 | 0 | 5 / 1 | 104 / 55 | 23 | 0 | <img src="stats/charts/repo-Baton.svg" width="120" height="28" alt="Baton 近 30 天浏览趋势"> |
 | [geoverse-agent-hub](https://github.com/Yoy0o/geoverse-agent-hub) | 0 | 0 | 0 / 0 | 19 / 16 | 3 | 0 | <img src="stats/charts/repo-geoverse-agent-hub.svg" width="120" height="28" alt="geoverse-agent-hub 近 30 天浏览趋势"> |
-| [webProj](https://github.com/Yoy0o/webProj) | 0 | 0 | 0 / 0 | 1 / 1 | 1 | 0 | <img src="stats/charts/repo-webProj.svg" width="120" height="28" alt="webProj 近 30 天浏览趋势"> |
+| [webProj](https://github.com/Yoy0o/webProj) | 0 | 0 | 0 / 0 | 2 / 2 | 1 | 0 | <img src="stats/charts/repo-webProj.svg" width="120" height="28" alt="webProj 近 30 天浏览趋势"> |
 
-<sub>浏览 / 克隆为「次数 / 独立访客」；累计浏览自 2026-11-10 开始采集；下载为 Release 附件与 npm 下载合计。每日由 GitHub Actions 自动更新 · 最近更新 2026-12-04</sub>
+<sub>浏览 / 克隆为「次数 / 独立访客」；累计浏览自 2026-11-10 开始采集；下载为 Release 附件与 npm 下载合计。每日由 GitHub Actions 自动更新 · 最近更新 2026-12-05</sub>
 
 <!-- STATS:END -->
 
