@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 230" width="820" height="230" role="img" aria-label="个人仓库近 26 天每日浏览 374 次、克隆 643 次"><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 230" width="820" height="230" role="img" aria-label="个人仓库近 27 天每日浏览 382 次、克隆 647 次"><style>
   .t{fill:#1f2328;font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC",sans-serif}
   .s{fill:#59636e;font:11px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC",sans-serif}
   .g{stroke:#d1d9e0;stroke-width:1}
@@ -11,12 +11,12 @@
   }
 </style>
 <text class="t" x="0" y="18">个人仓库每日浏览与克隆（次）</text>
-<text class="s" x="0" y="34">近 26 天 · 2026-11-10 至 2026-12-05 · 断开处为未采集</text>
-<rect class="vf" x="624" y="12" width="12" height="3" rx="1.5"/><text class="s" x="642" y="17">浏览 374</text><rect class="cf" x="720" y="12" width="12" height="3" rx="1.5"/><text class="s" x="738" y="17">克隆 643</text>
+<text class="s" x="0" y="34">近 27 天 · 2026-11-10 至 2026-12-06 · 断开处为未采集</text>
+<rect class="vf" x="624" y="12" width="12" height="3" rx="1.5"/><text class="s" x="642" y="17">浏览 382</text><rect class="cf" x="720" y="12" width="12" height="3" rx="1.5"/><text class="s" x="738" y="17">克隆 647</text>
 <line class="g" x1="44" x2="728" y1="202" y2="202"/><text class="s" x="36" y="206" text-anchor="end">0</text><line class="g" x1="44" x2="728" y1="123" y2="123"/><text class="s" x="36" y="127" text-anchor="end">100</text><line class="g" x1="44" x2="728" y1="44" y2="44"/><text class="s" x="36" y="48" text-anchor="end">200</text>
-<path class="vf" opacity="0.10" d="M44.0,202L44.0,202.0L71.4,190.9L98.7,194.1L126.1,187.0L153.4,200.4L180.8,200.4L208.2,194.9L235.5,200.4L262.9,202.0L290.2,187.8L317.6,201.2L345.0,199.6L372.3,199.6L399.7,195.7L427.0,172.8L454.4,157.0L481.8,181.5L509.1,190.2L536.5,192.5L563.8,200.4L591.2,187.8L618.6,198.1L645.9,160.1L673.3,167.2L700.6,193.3L728.0,199.6L728.0,202Z"/>
-<path class="v" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M44.0,202.0L71.4,190.9L98.7,194.1L126.1,187.0L153.4,200.4L180.8,200.4L208.2,194.9L235.5,200.4L262.9,202.0L290.2,187.8L317.6,201.2L345.0,199.6L372.3,199.6L399.7,195.7L427.0,172.8L454.4,157.0L481.8,181.5L509.1,190.2L536.5,192.5L563.8,200.4L591.2,187.8L618.6,198.1L645.9,160.1L673.3,167.2L700.6,193.3L728.0,199.6"/>
-<path class="c" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M44.0,201.2L71.4,182.3L98.7,192.5L126.1,165.7L153.4,197.3L180.8,202.0L208.2,200.4L235.5,194.9L262.9,197.3L290.2,174.3L317.6,171.2L345.0,191.7L372.3,196.5L399.7,198.1L427.0,185.4L454.4,110.4L481.8,178.3L509.1,174.3L536.5,182.3L563.8,175.9L591.2,142.8L618.6,183.8L645.9,193.3L673.3,186.2L700.6,176.7L728.0,189.4"/>
-<circle class="vf ring" cx="728" cy="199.63" r="4" stroke-width="2"/><text class="s" x="738" y="205.495">浏览 3</text><circle class="cf ring" cx="728" cy="189.36" r="4" stroke-width="2"/><text class="s" x="738" y="191.495">克隆 16</text>
-<text class="s" x="44" y="222" text-anchor="start">11-10</text><text class="s" x="372.32" y="222" text-anchor="middle">11-22</text><text class="s" x="728" y="222" text-anchor="end">12-05</text>
+<path class="vf" opacity="0.10" d="M44.0,202L44.0,202.0L70.3,190.9L96.6,194.1L122.9,187.0L149.2,200.4L175.5,200.4L201.8,194.9L228.2,200.4L254.5,202.0L280.8,187.8L307.1,201.2L333.4,199.6L359.7,199.6L386.0,195.7L412.3,172.8L438.6,157.0L464.9,181.5L491.2,190.2L517.5,192.5L543.8,200.4L570.2,187.8L596.5,198.1L622.8,160.1L649.1,167.2L675.4,193.3L701.7,199.6L728.0,195.7L728.0,202Z"/>
+<path class="v" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M44.0,202.0L70.3,190.9L96.6,194.1L122.9,187.0L149.2,200.4L175.5,200.4L201.8,194.9L228.2,200.4L254.5,202.0L280.8,187.8L307.1,201.2L333.4,199.6L359.7,199.6L386.0,195.7L412.3,172.8L438.6,157.0L464.9,181.5L491.2,190.2L517.5,192.5L543.8,200.4L570.2,187.8L596.5,198.1L622.8,160.1L649.1,167.2L675.4,193.3L701.7,199.6L728.0,195.7"/>
+<path class="c" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M44.0,201.2L70.3,182.3L96.6,192.5L122.9,165.7L149.2,197.3L175.5,202.0L201.8,200.4L228.2,194.9L254.5,197.3L280.8,174.3L307.1,171.2L333.4,191.7L359.7,196.5L386.0,198.1L412.3,185.4L438.6,110.4L464.9,178.3L491.2,174.3L517.5,182.3L543.8,175.9L570.2,142.8L596.5,183.8L622.8,193.3L649.1,186.2L675.4,176.7L701.7,189.4L728.0,198.8"/>
+<circle class="vf ring" cx="728" cy="195.68" r="4" stroke-width="2"/><text class="s" x="738" y="194.26">浏览 8</text><circle class="cf ring" cx="728" cy="198.84" r="4" stroke-width="2"/><text class="s" x="738" y="208.26">克隆 4</text>
+<text class="s" x="44" y="222" text-anchor="start">11-10</text><text class="s" x="386" y="222" text-anchor="middle">11-23</text><text class="s" x="728" y="222" text-anchor="end">12-06</text>
 </svg>

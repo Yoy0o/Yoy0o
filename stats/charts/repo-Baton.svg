@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 28" width="120" height="28" role="img" aria-label="近 30 天浏览 23 次"><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 28" width="120" height="28" role="img" aria-label="近 30 天浏览 24 次"><style>
   .t{fill:#1f2328;font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC",sans-serif}
   .s{fill:#59636e;font:11px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC",sans-serif}
   .g{stroke:#d1d9e0;stroke-width:1}
@@ -11,7 +11,7 @@
   }
 </style>
 <line class="g" x1="3" x2="117" y1="25" y2="25"/>
-<path class="vf" opacity="0.12" d="M22.7,25L22.7,3.0L26.6,15.6L30.5,15.6L34.4,25.0L38.4,21.9L42.3,12.4L46.2,25.0L50.2,25.0L54.1,25.0L58.0,25.0L62.0,25.0L65.9,21.9L69.8,25.0L73.8,21.9L77.7,25.0L81.6,25.0L85.6,25.0L89.5,25.0L93.4,25.0L97.3,15.6L101.3,25.0L105.2,25.0L109.1,25.0L113.1,25.0L117.0,25.0L117.0,25Z"/>
-<path class="v" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M22.7,3.0L26.6,15.6L30.5,15.6L34.4,25.0L38.4,21.9L42.3,12.4L46.2,25.0L50.2,25.0L54.1,25.0L58.0,25.0L62.0,25.0L65.9,21.9L69.8,25.0L73.8,21.9L77.7,25.0L81.6,25.0L85.6,25.0L89.5,25.0L93.4,25.0L97.3,15.6L101.3,25.0L105.2,25.0L109.1,25.0L113.1,25.0L117.0,25.0"/>
-<circle class="vf" cx="117" cy="25" r="2.5"/>
+<path class="vf" opacity="0.12" d="M18.7,25L18.7,3.0L22.7,15.6L26.6,15.6L30.5,25.0L34.4,21.9L38.4,12.4L42.3,25.0L46.2,25.0L50.2,25.0L54.1,25.0L58.0,25.0L62.0,21.9L65.9,25.0L69.8,21.9L73.8,25.0L77.7,25.0L81.6,25.0L85.6,25.0L89.5,25.0L93.4,15.6L97.3,25.0L101.3,25.0L105.2,25.0L109.1,25.0L113.1,25.0L117.0,21.9L117.0,25Z"/>
+<path class="v" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M18.7,3.0L22.7,15.6L26.6,15.6L30.5,25.0L34.4,21.9L38.4,12.4L42.3,25.0L46.2,25.0L50.2,25.0L54.1,25.0L58.0,25.0L62.0,21.9L65.9,25.0L69.8,21.9L73.8,25.0L77.7,25.0L81.6,25.0L85.6,25.0L89.5,25.0L93.4,15.6L97.3,25.0L101.3,25.0L105.2,25.0L109.1,25.0L113.1,25.0L117.0,21.9"/>
+<circle class="vf" cx="117" cy="21.857142857142858" r="2.5"/>
 </svg>
