@@ -56,6 +56,7 @@
 | --- | --- | --- |
 | [TerraView](https://github.com/Yoy0o/TerraView) | WebGPU 优先的三维地球 SDK：从全球视角无缝进入建筑、楼层、房间，支持全球地形、物理大气、3D Tiles、高斯泼溅与室内 / BIM 浏览 · npm [`terra-viewer`](https://www.npmjs.com/package/terra-viewer) | three.js · WebGPU |
 | [hydrosim-web](https://github.com/Yoy0o/hydrosim-web) | 浏览器端二维浅水水动力模拟器：WebGPU 计算着色器求解、Three.js 呈现洪水，接入全球 DEM、OSM、ERA5 降雨等开放数据，免安装、无需服务器 | WebGPU · Three.js |
+| [ENCBridge](https://github.com/Yoy0o/ENCBridge) | QGIS 插件：把电子海图（ENC）数据转换成 QGIS 可直接加载、编辑和制图的图层，打通海图数据与通用 GIS 工作流 | QGIS · Python |
 | [Baton](https://github.com/Yoy0o/Baton) | 多系统编排台：一个通用 Agent 通过能力网关调度多个 GIS 类 Web 系统。后端零改动接入，写操作先预览再确认，全程留审计 | AI Agent |
 | [geoverse-agent-hub](https://github.com/Yoy0o/geoverse-agent-hub) | 自托管的 Agent 工作台，汇总各家 coding agent 上报的任务状态、交付回执和成本；支持单容器或 Cloudflare 部署 | Docker · Cloudflare |
 | [webProj](https://github.com/Yoy0o/webProj) | 早期作品：在 OpenLayers 中扩展定义常见网络地图投影 | OpenLayers |
@@ -125,6 +126,7 @@
 
 ## 📫 联系
 
+- 联系人：Gary
 - 邮箱：[hio250@163.com](mailto:hio250@163.com)
 - 问题与贡献：请到对应仓库提 issue
 
