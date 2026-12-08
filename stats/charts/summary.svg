@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 124" width="820" height="124" role="img" aria-label="Star 5，Fork 1，近 14 天浏览 299，近 14 天克隆 446，下载 356"><style>
+  .t{fill:#1f2328;font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC",sans-serif}
+  .s{fill:#59636e;font:11px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC",sans-serif}
+  .g{stroke:#d1d9e0;stroke-width:1}
+  .v{stroke:#257de0}.vf{fill:#257de0}.c{stroke:#f47230}.cf{fill:#f47230}
+  .ring{stroke:#ffffff}
+  @media (prefers-color-scheme: dark){
+    .t{fill:#f0f6fc}.s{fill:#9198a1}.g{stroke:#3d444d}
+    .v{stroke:#338ced}.vf{fill:#338ced}.c{stroke:#e76624}.cf{fill:#e76624}
+    .ring{stroke:#0d1117}
+  }
+  .n{fill:#1f2328;font:600 24px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC",sans-serif}
+  .box{fill:none;stroke:#d1d9e0;stroke-width:1}
+  .l1{fill:#257de0}.l2{fill:#f47230}.l3{fill:#00b894}.l4{fill:#f2a600}
+  .l5{fill:#ee7fac}.l6{fill:#008a17}.l7{fill:#6a4ce2}.l8{fill:#ec4647}.l0{fill:#8c959f}
+  @media (prefers-color-scheme: dark){
+    .n{fill:#f0f6fc}.box{stroke:#3d444d}
+    .l1{fill:#338ced}.l2{fill:#e76624}.l3{fill:#00a888}.l4{fill:#d28e05}
+    .l5{fill:#e24d8b}.l6{fill:#0aac23}.l7{fill:#9887ef}.l8{fill:#eb6263}.l0{fill:#6e7681}
+  }
+</style>
+<text class="t" x="0" y="18">个人仓库概览</text>
+<text class="s" x="0" y="34">6 个仓库合计 · 截至 2026-12-07</text>
+<rect class="box" x="0.5" y="52.5" width="153.4" height="67" rx="6"/><text class="n" x="16.0" y="86">5</text><text class="s" x="16.0" y="106">Star</text>
+<rect class="box" x="166.9" y="52.5" width="153.4" height="67" rx="6"/><text class="n" x="182.4" y="86">1</text><text class="s" x="182.4" y="106">Fork</text>
+<rect class="box" x="333.3" y="52.5" width="153.4" height="67" rx="6"/><text class="n" x="348.8" y="86">299</text><text class="s" x="348.8" y="106">近 14 天浏览</text>
+<rect class="box" x="499.7" y="52.5" width="153.4" height="67" rx="6"/><text class="n" x="515.2" y="86">446</text><text class="s" x="515.2" y="106">近 14 天克隆</text>
+<rect class="box" x="666.1" y="52.5" width="153.4" height="67" rx="6"/><text class="n" x="681.6" y="86">356</text><text class="s" x="681.6" y="106">下载</text>
+
+</svg>

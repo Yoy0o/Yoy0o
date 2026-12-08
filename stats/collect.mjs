@@ -59,6 +59,9 @@ export function mergeRepo(prev = {}, fetched, today) {
     pushedAt: fetched.meta.pushed_at,
     archived: fetched.meta.archived,
     hasPages: fetched.meta.has_pages,
+    language: fetched.meta.language ?? null,
+    // Bytes per language (GitHub linguist); kept from the last run when unreadable.
+    languages: fetched.languages ?? prev.languages ?? {},
     views: mergeDaily(prev.views, fetched.views.views, today),
     clones: mergeDaily(prev.clones, fetched.clones.clones, today),
     snapshots: {
@@ -109,6 +112,7 @@ export function mergeHistory(prev, owner, fetchedRepos, now, fetchedNpm = []) {
     schema: 1,
     owner: owner.login,
     avatar: owner.avatar_url,
+    followers: owner.followers ?? prev?.followers,
     updatedAt: new Date(now).toISOString(),
     repos: Object.fromEntries(Object.entries(repos).sort(([a], [b]) => a.localeCompare(b))),
     npm: mergeNpm(prev?.npm, fetchedNpm),
@@ -156,7 +160,7 @@ async function listAll(gh, path, accept) {
 const datesOf = (items, pick) => (items ? items.map(pick).filter(Boolean).map(day).sort() : null);
 
 async function fetchRepo(gh, full) {
-  const [meta, views, clones, referrers, paths, stars, forks, releases] = await Promise.all([
+  const [meta, views, clones, referrers, paths, stars, forks, releases, languages] = await Promise.all([
     gh(`/repos/${full}`).then((r) => r.data),
     gh(`/repos/${full}/traffic/views?per=day`).then((r) => r.data),
     gh(`/repos/${full}/traffic/clones?per=day`).then((r) => r.data),
@@ -165,9 +169,14 @@ async function fetchRepo(gh, full) {
     listAll(gh, `/repos/${full}/stargazers`, 'application/vnd.github.star+json'),
     listAll(gh, `/repos/${full}/forks?sort=oldest`),
     listAll(gh, `/repos/${full}/releases`),
+    // Optional, like the paged lists: a failure keeps the previous breakdown.
+    gh(`/repos/${full}/languages`).then((r) => r.data, (e) => {
+      console.log(`::warning::${full} languages skipped: ${e.message}`);
+      return null;
+    }),
   ]);
   return {
-    meta, views, clones, referrers, paths,
+    meta, views, clones, referrers, paths, languages,
     starDates: datesOf(stars, (s) => s.starred_at),
     forkDates: datesOf(forks, (f) => f.created_at),
     releaseDownloads: releases ? sumReleaseDownloads(releases) : null,

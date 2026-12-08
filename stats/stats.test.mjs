@@ -2,9 +2,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mergeDaily, mergeHistory, sumReleaseDownloads, windowDays } from './collect.mjs';
-import { niceMax, overviewSvg, replaceSection, repoRows, section, sparkSvg, totals, START, END } from './render.mjs';
+import {
+  compact, languageShares, niceMax, overviewSvg, replaceSection, repoRows, section, sparkSvg, summarySvg, totals, START, END,
+} from './render.mjs';
 
-const OWNER = { login: 'u', avatar_url: 'https://avatars.example/u/1' };
+const OWNER = { login: 'u', avatar_url: 'https://avatars.example/u/1', followers: 4 };
 const pt = (d, count, uniques) => ({ timestamp: `${d}T00:00:00Z`, count, uniques });
 
 const fetched = (name, over = {}) => ({
@@ -90,4 +92,39 @@ test('section replaces only the marked block', () => {
   assert.ok(out.startsWith('top\n') && out.endsWith(`${END}\nbottom\n`));
   assert.match(out, /\| \[a\]\(https:\/\/github.com\/u\/a\) \| 2 \| 1 \| 5 \/ 2 \| 1 \/ 1 \| 5 \| 7 \|/);
   assert.throws(() => replaceSection('no markers', 'x'));
+});
+
+test('languages and followers are collected, kept on failure', () => {
+  const t = Date.parse('2026-10-21T03:00:00Z');
+  const h1 = mergeHistory(null, OWNER, [fetched('a', { languages: { Rust: 10 } })], t);
+  assert.deepEqual(h1.repos.a.languages, { Rust: 10 });
+  assert.equal(h1.followers, 4);
+  const h2 = mergeHistory(h1, { login: 'u' }, [fetched('a', { languages: null })], t + 86400000);
+  assert.deepEqual(h2.repos.a.languages, { Rust: 10 });
+  assert.equal(h2.followers, 4);
+});
+
+test('languageShares folds unknown and tiny languages into 其他', () => {
+  const shares = languageShares([
+    { languages: { TypeScript: 600, WGSL: 300 } },
+    { languages: { TypeScript: 50, Go: 2, Rust: 48 } },
+  ]);
+  assert.deepEqual(shares.map((l) => l.name), ['TypeScript', 'Rust', '其他']);
+  assert.ok(Math.abs(shares.reduce((a, l) => a + l.share, 0) - 1) < 1e-9);
+  assert.deepEqual(languageShares([{}]), []);
+});
+
+test('compact keeps small numbers exact and shortens large ones', () => {
+  assert.equal(compact(1284), '1,284');
+  assert.equal(compact(12900), '12.9K');
+  assert.equal(compact(250000), '250K');
+  assert.equal(compact(4200000), '4.2M');
+});
+
+test('summary card totals the table rows and shows languages when known', () => {
+  const t = Date.parse('2026-10-21T03:00:00Z');
+  const h = mergeHistory(null, OWNER, [fetched('a', { languages: { TypeScript: 3, Go: 1 } }), fetched('b')], t);
+  const svg = summarySvg(repoRows(h), h);
+  assert.match(svg, /aria-label="Star 4，Fork 2，关注者 4，近 14 天浏览 10，近 14 天克隆 2，下载 14；语言：TypeScript 75.0%，Go 25.0%"/);
+  assert.doesNotMatch(summarySvg(repoRows(h).map((r) => ({ ...r, repo: { ...r.repo, languages: {} } })), h), /语言分布/);
 });
