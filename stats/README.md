@@ -5,7 +5,10 @@
 
 - 数据：[`data/history.json`](data/history.json)，由 [Repo stats](../.github/workflows/repo-stats.yml) 工作流每天 02:43 UTC（北京时间 10:43）追加
 - 采集：[`collect.mjs`](collect.mjs)；渲染：[`render.mjs`](render.mjs)（Node ≥ 20，无依赖）；测试：`node --test stats/stats.test.mjs`
-- 图表：[`charts/`](charts)，`overview.svg` 是全部展示仓库的每日浏览 / 克隆合计（近 90 天），`repo-*.svg` 是各仓库近 30 天浏览走势；跟随 GitHub 浅色 / 深色主题
+- 图表：[`charts/`](charts)，跟随 GitHub 浅色 / 深色主题，全部由本仓库生成，不依赖外部图片服务：
+  - `summary.svg`：展示仓库的 Star / Fork / 关注者 / 近 14 天浏览与克隆 / 下载合计，以及按代码量的语言分布（替代原来的 github-readme-stats 卡片）
+  - `overview.svg`：每日浏览 / 克隆合计（近 90 天）
+  - `repo-*.svg`：各仓库近 30 天浏览走势
 
 GitHub 的浏览 / 克隆数据只保留 14 天，历史从第一次采集开始累积；中断不超过 14 天的，下一次成功运行会自动补齐。
 
@@ -26,6 +29,7 @@ token 到期后工作流会报 `401`，换新 token 更新 secret 即可。
 
 - 不在表格里展示的仓库：`render.mjs` 里的 `HIDE`（默认隐藏本主页仓库、`blog`、`DIY_Cesium`，数据照常采集），也可以用环境变量 `STATS_HIDE` 覆盖
 - 统计 npm 下载：在 `collect.mjs` 的 `NPM_PACKAGES` 里写上 `仓库名: [包名]`
+- 语言配色：`render.mjs` 的 `LANG_SLOT` 给每种语言固定一个颜色槽位（排名变化时颜色不变），没列出的语言和占比低于 0.5% 的归入「其他」
 
 ## 数据格式
 
@@ -34,6 +38,8 @@ repos.<name>.views / clones   { "YYYY-MM-DD": [count, uniques] }  有 key = 当�
 repos.<name>.snapshots        { "YYYY-MM-DD": { stars, forks, watchers, openIssues, views14, clones14, releaseDownloads } }
 repos.<name>.starDates        各 stargazer 的 star 日期（无权限时保留上次结果）
 repos.<name>.forkDates        各 fork 的创建日期
+repos.<name>.language         主语言；languages 为 { 语言: 字节数 }（读取失败时保留上次结果）
 repos.<name>.referrers/paths  最近 14 天来源 / 热门页面合计
 npm.<package>.downloads       { "YYYY-MM-DD": n }
+followers                     关注者数
 ```

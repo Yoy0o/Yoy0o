@@ -36,9 +36,33 @@ const STYLE = `<style>
   }
 </style>`;
 
+// Summary card only: stat tiles and the categorical language palette.
+const CARD_STYLE = STYLE.replace('</style>', `  .n{fill:#1f2328;font:600 24px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC",sans-serif}
+  .box{fill:none;stroke:#d1d9e0;stroke-width:1}
+  .l1{fill:#257de0}.l2{fill:#f47230}.l3{fill:#00b894}.l4{fill:#f2a600}
+  .l5{fill:#ee7fac}.l6{fill:#008a17}.l7{fill:#6a4ce2}.l8{fill:#ec4647}.l0{fill:#8c959f}
+  @media (prefers-color-scheme: dark){
+    .n{fill:#f0f6fc}.box{stroke:#3d444d}
+    .l1{fill:#338ced}.l2{fill:#e76624}.l3{fill:#00a888}.l4{fill:#d28e05}
+    .l5{fill:#e24d8b}.l6{fill:#0aac23}.l7{fill:#9887ef}.l8{fill:#eb6263}.l0{fill:#6e7681}
+  }
+</style>`);
+
+// Each language keeps its own categorical slot, so colours never move when the
+// ranking changes; anything else folds into 其他 (grey).
+export const LANG_SLOT = {
+  TypeScript: 1, Rust: 2, Go: 3, JavaScript: 4, Python: 5, Vue: 6, Java: 7, HTML: 8,
+};
+
 export const day = (d) => new Date(d).toISOString().slice(0, 10);
 const addDays = (d, n) => day(Date.parse(d + 'T00:00:00Z') + n * 86400000);
 const fmt = (n) => (n == null ? '—' : Number(n).toLocaleString('en-US'));
+export function compact(n) {
+  if (n == null) return '—';
+  if (n < 10000) return fmt(n);
+  const [d, u] = n < 1e6 ? [1e3, 'K'] : [1e6, 'M'];
+  return `${(n / d).toFixed(n / d < 100 ? 1 : 0).replace(/\.0$/, '')}${u}`;
+}
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const latest = (o = {}) => o[Object.keys(o).sort().at(-1)];
 
@@ -176,6 +200,81 @@ export function sparkSvg(repo, endDay) {
 </svg>\n`;
 }
 
+/** Byte share per language across the given repos, known languages first, rest as 其他. */
+export function languageShares(repos) {
+  const bytes = {};
+  for (const r of repos) for (const [lang, b] of Object.entries(r.languages ?? {})) bytes[lang] = (bytes[lang] ?? 0) + b;
+  const total = Object.values(bytes).reduce((a, b) => a + b, 0);
+  if (!total) return [];
+  let other = 0;
+  const known = [];
+  for (const [name, b] of Object.entries(bytes)) {
+    if (LANG_SLOT[name] && b / total >= 0.005) known.push({ name, slot: LANG_SLOT[name], share: b / total });
+    else other += b;
+  }
+  known.sort((a, b) => b.share - a.share);
+  if (other) known.push({ name: '其他', slot: 0, share: other / total });
+  return known;
+}
+
+export function summarySvg(rows, history) {
+  const W = 820;
+  const sum = (f) => rows.reduce((a, r) => a + f(r), 0);
+  const tiles = [
+    ['Star', sum((r) => r.stars)],
+    ['Fork', sum((r) => r.forks)],
+    ...(history?.followers != null ? [['关注者', history.followers]] : []),
+    ['近 14 天浏览', sum((r) => r.views14[0])],
+    ['近 14 天克隆', sum((r) => r.clones14[0])],
+    ['下载', sum((r) => r.downloads)],
+  ];
+  const gap = 12, top = 52, th = 68;
+  const tw = (W - gap * (tiles.length - 1)) / tiles.length;
+  const tileSvg = tiles.map(([label, v], i) => {
+    const x = i * (tw + gap);
+    return `<rect class="box" x="${(x + 0.5).toFixed(1)}" y="${top + 0.5}" width="${(tw - 1).toFixed(1)}" height="${th - 1}" rx="6"/>` +
+      `<text class="n" x="${(x + 16).toFixed(1)}" y="${top + 34}">${compact(v)}</text>` +
+      `<text class="s" x="${(x + 16).toFixed(1)}" y="${top + 54}">${label}</text>`;
+  }).join('\n');
+
+  const langs = languageShares(rows.map((r) => r.repo));
+  let langSvg = '';
+  let H = top + th + 4;
+  if (langs.length) {
+    const y0 = top + th + 28, bh = 8, segGap = 2;
+    const usable = W - segGap * (langs.length - 1);
+    let x = 0;
+    // Clip to a fully rounded track; segments are separated by a 2px gap.
+    const segs = langs.map((l) => {
+      const w = Math.max(usable * l.share, 1);
+      const r = `<rect class="l${l.slot}" x="${x.toFixed(1)}" y="${y0}" width="${w.toFixed(1)}" height="${bh}"/>`;
+      x += w + segGap;
+      return r;
+    }).join('');
+    let lx = 0;
+    const legend = langs.map((l) => {
+      const label = `${l.name} ${(l.share * 100).toFixed(1)}%`;
+      const item = `<rect class="l${l.slot}" x="${lx}" y="${y0 + 22}" width="10" height="10" rx="2"/>` +
+        `<text class="s" x="${lx + 16}" y="${y0 + 31}">${esc(label)}</text>`;
+      lx += 16 + label.length * 6.6 + 22;
+      return item;
+    }).join('');
+    langSvg = `<text class="s" x="0" y="${y0 - 10}">语言分布（按代码量）</text>
+<clipPath id="bar"><rect x="0" y="${y0}" width="${W}" height="${bh}" rx="${bh / 2}"/></clipPath>
+<g clip-path="url(#bar)">${segs}</g>
+${legend}`;
+    H = y0 + 40;
+  }
+  const label = tiles.map(([l, v]) => `${l} ${v}`).join('，') +
+    (langs.length ? `；语言：${langs.map((l) => `${l.name} ${(l.share * 100).toFixed(1)}%`).join('，')}` : '');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(label)}">${CARD_STYLE}
+<text class="t" x="0" y="18">个人仓库概览</text>
+<text class="s" x="0" y="34">${rows.length} 个仓库合计${history ? ` · 截至 ${day(history.updatedAt)}` : ''}</text>
+${tileSvg}
+${langSvg}
+</svg>\n`;
+}
+
 const sumSeries = (s = {}) => Object.values(s).reduce((a, v) => a + v[0], 0);
 
 export function repoRows(history) {
@@ -203,12 +302,14 @@ export function repoRows(history) {
 }
 
 export function section(history, rows) {
-  const lines = [START, '', '## 📈 个人仓库数据', '', '![个人仓库每日浏览与克隆](stats/charts/overview.svg)', ''];
+  const lines = [START, '', '## 📈 个人仓库数据', ''];
+  if (rows.length) lines.push('![个人仓库概览：Star、Fork、浏览、克隆、下载与语言分布](stats/charts/summary.svg)', '');
+  lines.push('![个人仓库每日浏览与克隆](stats/charts/overview.svg)', '');
   if (!rows.length) {
     lines.push('> 等待首次采集。配置好 `STATS_TOKEN` 后，数据会每天自动更新到这里。');
   } else {
     lines.push(
-      '| 仓库 | ★ | ⑂ | 近 14 天浏览 | 近 14 天克隆 | 累计浏览 | 下载 | 近 30 天浏览 |',
+      '| 仓库 | ★ | ⑂ | 14 天浏览 | 14 天克隆 | 累计浏览 | 下载 | 30 天走势 |',
       '| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |',
       ...rows.map((r) =>
         `| [${r.name}](${r.url}) | ${fmt(r.stars)} | ${fmt(r.forks)} | ${fmt(r.views14[0])} / ${fmt(r.views14[1])} | ` +
@@ -248,6 +349,8 @@ async function main() {
   await mkdir(CHART_DIR, { recursive: true });
   for (const f of await readdir(CHART_DIR)) if (f.startsWith('repo-')) await rm(join(CHART_DIR, f));
   await writeFile(join(CHART_DIR, 'overview.svg'), overviewSvg(rows.map((r) => r.repo), endDay));
+  if (rows.length) await writeFile(join(CHART_DIR, 'summary.svg'), summarySvg(rows, history));
+  else await rm(join(CHART_DIR, 'summary.svg'), { force: true });
   for (const r of rows) await writeFile(join(CHART_DIR, `repo-${r.name}.svg`), sparkSvg(r.repo, endDay));
 
   const readme = await readFile(README, 'utf8');
