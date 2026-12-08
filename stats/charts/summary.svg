@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 124" width="820" height="124" role="img" aria-label="Star 5，Fork 1，近 14 天浏览 299，近 14 天克隆 446，下载 356"><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 188" width="820" height="188" role="img" aria-label="Star 5，Fork 1，关注者 2，近 14 天浏览 304，近 14 天克隆 447，下载 357；语言：TypeScript 61.2%，Python 17.2%，JavaScript 13.4%，HTML 4.7%，其他 3.5%"><style>
   .t{fill:#1f2328;font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC",sans-serif}
   .s{fill:#59636e;font:11px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC",sans-serif}
   .g{stroke:#d1d9e0;stroke-width:1}
@@ -20,11 +20,15 @@
   }
 </style>
 <text class="t" x="0" y="18">个人仓库概览</text>
-<text class="s" x="0" y="34">6 个仓库合计 · 截至 2026-12-07</text>
-<rect class="box" x="0.5" y="52.5" width="153.4" height="67" rx="6"/><text class="n" x="16.0" y="86">5</text><text class="s" x="16.0" y="106">Star</text>
-<rect class="box" x="166.9" y="52.5" width="153.4" height="67" rx="6"/><text class="n" x="182.4" y="86">1</text><text class="s" x="182.4" y="106">Fork</text>
-<rect class="box" x="333.3" y="52.5" width="153.4" height="67" rx="6"/><text class="n" x="348.8" y="86">299</text><text class="s" x="348.8" y="106">近 14 天浏览</text>
-<rect class="box" x="499.7" y="52.5" width="153.4" height="67" rx="6"/><text class="n" x="515.2" y="86">446</text><text class="s" x="515.2" y="106">近 14 天克隆</text>
-<rect class="box" x="666.1" y="52.5" width="153.4" height="67" rx="6"/><text class="n" x="681.6" y="86">356</text><text class="s" x="681.6" y="106">下载</text>
-
+<text class="s" x="0" y="34">6 个仓库合计 · 截至 2026-12-08</text>
+<rect class="box" x="0.5" y="52.5" width="125.7" height="67" rx="6"/><text class="n" x="16.0" y="86">5</text><text class="s" x="16.0" y="106">Star</text>
+<rect class="box" x="139.2" y="52.5" width="125.7" height="67" rx="6"/><text class="n" x="154.7" y="86">1</text><text class="s" x="154.7" y="106">Fork</text>
+<rect class="box" x="277.8" y="52.5" width="125.7" height="67" rx="6"/><text class="n" x="293.3" y="86">2</text><text class="s" x="293.3" y="106">关注者</text>
+<rect class="box" x="416.5" y="52.5" width="125.7" height="67" rx="6"/><text class="n" x="432.0" y="86">304</text><text class="s" x="432.0" y="106">近 14 天浏览</text>
+<rect class="box" x="555.2" y="52.5" width="125.7" height="67" rx="6"/><text class="n" x="570.7" y="86">447</text><text class="s" x="570.7" y="106">近 14 天克隆</text>
+<rect class="box" x="693.8" y="52.5" width="125.7" height="67" rx="6"/><text class="n" x="709.3" y="86">357</text><text class="s" x="709.3" y="106">下载</text>
+<text class="s" x="0" y="138">语言分布（按代码量）</text>
+<clipPath id="bar"><rect x="0" y="148" width="820" height="8" rx="4"/></clipPath>
+<g clip-path="url(#bar)"><rect class="l1" x="0.0" y="148" width="497.2" height="8"/><rect class="l5" x="499.2" y="148" width="139.5" height="8"/><rect class="l4" x="640.7" y="148" width="109.1" height="8"/><rect class="l8" x="751.8" y="148" width="38.0" height="8"/><rect class="l0" x="791.8" y="148" width="28.2" height="8"/></g>
+<rect class="l1" x="0" y="170" width="10" height="10" rx="2"/><text class="s" x="16" y="179">TypeScript 61.2%</text><rect class="l5" x="143.6" y="170" width="10" height="10" rx="2"/><text class="s" x="159.6" y="179">Python 17.2%</text><rect class="l4" x="260.79999999999995" y="170" width="10" height="10" rx="2"/><text class="s" x="276.79999999999995" y="179">JavaScript 13.4%</text><rect class="l8" x="404.4" y="170" width="10" height="10" rx="2"/><text class="s" x="420.4" y="179">HTML 4.7%</text><rect class="l0" x="501.79999999999995" y="170" width="10" height="10" rx="2"/><text class="s" x="517.8" y="179">其他 3.5%</text>
 </svg>
