@@ -111,14 +111,14 @@
 
 | 仓库 | ★ | ⑂ | 14 天浏览 | 14 天克隆 | 累计浏览 | 下载 | 30 天走势 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| [hydrosim-web](https://github.com/Yoy0o/hydrosim-web) | 3 | 0 | 138 / 40 | 83 / 52 | 190 | 0 | <img src="stats/charts/repo-hydrosim-web.svg" width="120" height="28" alt="hydrosim-web 近 30 天浏览趋势"> |
-| [TerraView](https://github.com/Yoy0o/TerraView) | 3 | 1 | 138 / 30 | 203 / 89 | 190 | 359 | <img src="stats/charts/repo-TerraView.svg" width="120" height="28" alt="TerraView 近 30 天浏览趋势"> |
+| [hydrosim-web](https://github.com/Yoy0o/hydrosim-web) | 4 | 0 | 138 / 40 | 83 / 52 | 190 | 0 | <img src="stats/charts/repo-hydrosim-web.svg" width="120" height="28" alt="hydrosim-web 近 30 天浏览趋势"> |
+| [TerraView](https://github.com/Yoy0o/TerraView) | 3 | 1 | 138 / 30 | 203 / 89 | 190 | 360 | <img src="stats/charts/repo-TerraView.svg" width="120" height="28" alt="TerraView 近 30 天浏览趋势"> |
 | [ENCBridge](https://github.com/Yoy0o/ENCBridge) | 0 | 0 | 11 / 2 | 32 / 22 | 11 | 0 | <img src="stats/charts/repo-ENCBridge.svg" width="120" height="28" alt="ENCBridge 近 30 天浏览趋势"> |
 | [Baton](https://github.com/Yoy0o/Baton) | 0 | 0 | 7 / 2 | 144 / 68 | 27 | 0 | <img src="stats/charts/repo-Baton.svg" width="120" height="28" alt="Baton 近 30 天浏览趋势"> |
 | [geoverse-agent-hub](https://github.com/Yoy0o/geoverse-agent-hub) | 0 | 0 | 0 / 0 | 4 / 4 | 3 | 0 | <img src="stats/charts/repo-geoverse-agent-hub.svg" width="120" height="28" alt="geoverse-agent-hub 近 30 天浏览趋势"> |
 | [webProj](https://github.com/Yoy0o/webProj) | 0 | 0 | 0 / 0 | 3 / 3 | 1 | 0 | <img src="stats/charts/repo-webProj.svg" width="120" height="28" alt="webProj 近 30 天浏览趋势"> |
 
-<sub>浏览 / 克隆为「次数 / 独立访客」；累计浏览自 2026-11-10 开始采集；下载为 Release 附件与 npm 下载合计。每日由 GitHub Actions 自动更新 · 最近更新 2026-12-09</sub>
+<sub>浏览 / 克隆为「次数 / 独立访客」；累计浏览自 2026-11-10 开始采集；下载为 Release 附件与 npm 下载合计。每日由 GitHub Actions 自动更新 · 最近更新 2026-12-10</sub>
 
 <!-- STATS:END -->
 
