@@ -112,13 +112,13 @@
 | 仓库 | ★ | ⑂ | 14 天浏览 | 14 天克隆 | 累计浏览 | 下载 | 30 天走势 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | [hydrosim-web](https://github.com/Yoy0o/hydrosim-web) | 4 | 1 | 146 / 37 | 56 / 41 | 248 | 0 | <img src="stats/charts/repo-hydrosim-web.svg" width="120" height="28" alt="hydrosim-web 近 30 天浏览趋势"> |
-| [TerraView](https://github.com/Yoy0o/TerraView) | 3 | 1 | 109 / 30 | 491 / 49 | 241 | 399 | <img src="stats/charts/repo-TerraView.svg" width="120" height="28" alt="TerraView 近 30 天浏览趋势"> |
-| [ENCBridge](https://github.com/Yoy0o/ENCBridge) | 0 | 0 | 11 / 4 | 10 / 10 | 13 | 0 | <img src="stats/charts/repo-ENCBridge.svg" width="120" height="28" alt="ENCBridge 近 30 天浏览趋势"> |
-| [Baton](https://github.com/Yoy0o/Baton) | 0 | 0 | 6 / 4 | 217 / 87 | 29 | 0 | <img src="stats/charts/repo-Baton.svg" width="120" height="28" alt="Baton 近 30 天浏览趋势"> |
-| [geoverse-agent-hub](https://github.com/Yoy0o/geoverse-agent-hub) | 0 | 0 | 2 / 1 | 1 / 1 | 5 | 0 | <img src="stats/charts/repo-geoverse-agent-hub.svg" width="120" height="28" alt="geoverse-agent-hub 近 30 天浏览趋势"> |
+| [TerraView](https://github.com/Yoy0o/TerraView) | 3 | 1 | 104 / 26 | 490 / 49 | 246 | 399 | <img src="stats/charts/repo-TerraView.svg" width="120" height="28" alt="TerraView 近 30 天浏览趋势"> |
+| [ENCBridge](https://github.com/Yoy0o/ENCBridge) | 0 | 0 | 11 / 4 | 7 / 7 | 13 | 0 | <img src="stats/charts/repo-ENCBridge.svg" width="120" height="28" alt="ENCBridge 近 30 天浏览趋势"> |
+| [Baton](https://github.com/Yoy0o/Baton) | 0 | 0 | 6 / 4 | 216 / 86 | 29 | 0 | <img src="stats/charts/repo-Baton.svg" width="120" height="28" alt="Baton 近 30 天浏览趋势"> |
+| [geoverse-agent-hub](https://github.com/Yoy0o/geoverse-agent-hub) | 0 | 0 | 2 / 1 | 2 / 2 | 5 | 0 | <img src="stats/charts/repo-geoverse-agent-hub.svg" width="120" height="28" alt="geoverse-agent-hub 近 30 天浏览趋势"> |
 | [webProj](https://github.com/Yoy0o/webProj) | 0 | 0 | 1 / 1 | 4 / 4 | 2 | 0 | <img src="stats/charts/repo-webProj.svg" width="120" height="28" alt="webProj 近 30 天浏览趋势"> |
 
-<sub>浏览 / 克隆为「次数 / 独立访客」；累计浏览自 2026-11-10 开始采集；下载为 Release 附件与 npm 下载合计。每日由 GitHub Actions 自动更新 · 最近更新 2026-12-16</sub>
+<sub>浏览 / 克隆为「次数 / 独立访客」；累计浏览自 2026-11-10 开始采集；下载为 Release 附件与 npm 下载合计。每日由 GitHub Actions 自动更新 · 最近更新 2026-12-17</sub>
 
 <!-- STATS:END -->
 
