@@ -61,8 +61,6 @@
 | [geoverse-agent-hub](https://github.com/Yoy0o/geoverse-agent-hub) | 自托管的 Agent 工作台，汇总各家 coding agent 上报的任务状态、交付回执和成本；支持单容器或 Cloudflare 部署 | Docker · Cloudflare |
 | [webProj](https://github.com/Yoy0o/webProj) | 早期作品：在 OpenLayers 中扩展定义常见网络地图投影 | OpenLayers |
 
-**参与贡献**：[pp129/vue-openlayers-map](https://github.com/pp129/vue-openlayers-map)，基于 OpenLayers 的 Vue 地图组件库
-
 **也在探索**
 
 - 🏬 Web 3D 仓库可视化：配置化生成货架 / 地堆，从 CAD 图纸还原库位
