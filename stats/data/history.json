@@ -3,7 +3,7 @@
  "owner": "Yoy0o",
  "avatar": "https://avatars.githubusercontent.com/u/13616466?v=4",
  "followers": 3,
- "updatedAt": "2026-12-26T09:03:06.558Z",
+ "updatedAt": "2026-12-27T09:25:36.157Z",
  "repos": {
   "Baton": {
    "url": "https://github.com/Yoy0o/Baton",
@@ -204,6 +204,10 @@
     "2026-12-26": [
      0,
      0
+    ],
+    "2026-12-27": [
+     0,
+     0
     ]
    },
    "clones": {
@@ -388,6 +392,10 @@
      0
     ],
     "2026-12-26": [
+     0,
+     0
+    ],
+    "2026-12-27": [
      0,
      0
     ]
@@ -857,23 +865,32 @@
       22
      ],
      "releaseDownloads": 0
+    },
+    "2026-12-27": {
+     "stars": 0,
+     "forks": 0,
+     "watchers": 0,
+     "openIssues": 0,
+     "views14": [
+      10,
+      10
+     ],
+     "clones14": [
+      35,
+      21
+     ],
+     "releaseDownloads": 0
     }
    },
    "starDates": [],
    "forkDates": [],
-   "referrers": [
-    {
-     "referrer": "github.com",
-     "count": 1,
-     "uniques": 1
-    }
-   ],
+   "referrers": [],
    "paths": [
     {
      "path": "/Yoy0o/Baton",
      "title": "Overview",
-     "count": 2,
-     "uniques": 2
+     "count": 1,
+     "uniques": 1
     },
     {
      "path": "/Yoy0o/Baton/blob/main/AGENTS.md",
@@ -1130,6 +1147,10 @@
     "2026-12-26": [
      0,
      0
+    ],
+    "2026-12-27": [
+     0,
+     0
     ]
    },
    "clones": {
@@ -1318,6 +1339,10 @@
      0
     ],
     "2026-12-26": [
+     0,
+     0
+    ],
+    "2026-12-27": [
      0,
      0
     ]
@@ -1787,6 +1812,21 @@
       2
      ],
      "releaseDownloads": 0
+    },
+    "2026-12-27": {
+     "stars": 0,
+     "forks": 0,
+     "watchers": 1,
+     "openIssues": 0,
+     "views14": [
+      0,
+      0
+     ],
+     "clones14": [
+      1,
+      1
+     ],
+     "releaseDownloads": 0
     }
    },
    "starDates": [],
@@ -1997,6 +2037,10 @@
     "2026-12-26": [
      0,
      0
+    ],
+    "2026-12-27": [
+     0,
+     0
     ]
    },
    "clones": {
@@ -2185,6 +2229,10 @@
      0
     ],
     "2026-12-26": [
+     0,
+     0
+    ],
+    "2026-12-27": [
      0,
      0
     ]
@@ -2654,6 +2702,21 @@
       3
      ],
      "releaseDownloads": 0
+    },
+    "2026-12-27": {
+     "stars": 0,
+     "forks": 0,
+     "watchers": 1,
+     "openIssues": 0,
+     "views14": [
+      1,
+      1
+     ],
+     "clones14": [
+      3,
+      3
+     ],
+     "releaseDownloads": 0
     }
    },
    "starDates": [],
@@ -2839,6 +2902,10 @@
     "2026-12-26": [
      0,
      0
+    ],
+    "2026-12-27": [
+     0,
+     0
     ]
    },
    "clones": {
@@ -2999,6 +3066,10 @@
      2
     ],
     "2026-12-26": [
+     2,
+     2
+    ],
+    "2026-12-27": [
      0,
      0
     ]
@@ -3393,6 +3464,21 @@
       13
      ],
      "releaseDownloads": 0
+    },
+    "2026-12-27": {
+     "stars": 0,
+     "forks": 0,
+     "watchers": 0,
+     "openIssues": 0,
+     "views14": [
+      5,
+      5
+     ],
+     "clones14": [
+      14,
+      14
+     ],
+     "releaseDownloads": 0
     }
    },
    "starDates": [],
@@ -3400,16 +3486,16 @@
    "referrers": [
     {
      "referrer": "github.com",
-     "count": 2,
-     "uniques": 2
+     "count": 1,
+     "uniques": 1
     }
    ],
    "paths": [
     {
      "path": "/Yoy0o/ENCBridge",
      "title": "Overview",
-     "count": 5,
-     "uniques": 5
+     "count": 4,
+     "uniques": 4
     },
     {
      "path": "/Yoy0o/ENCBridge/blob/main/README.md",
@@ -3622,6 +3708,10 @@
     "2026-12-26": [
      0,
      0
+    ],
+    "2026-12-27": [
+     0,
+     0
     ]
    },
    "clones": {
@@ -3810,6 +3900,10 @@
      0
     ],
     "2026-12-26": [
+     1,
+     1
+    ],
+    "2026-12-27": [
      0,
      0
     ]
@@ -4279,31 +4373,27 @@
       9
      ],
      "releaseDownloads": 0
+    },
+    "2026-12-27": {
+     "stars": 0,
+     "forks": 0,
+     "watchers": 0,
+     "openIssues": 0,
+     "views14": [
+      0,
+      0
+     ],
+     "clones14": [
+      13,
+      10
+     ],
+     "releaseDownloads": 0
     }
    },
    "starDates": [],
    "forkDates": [],
-   "referrers": [
-    {
-     "referrer": "github.com",
-     "count": 1,
-     "uniques": 1
-    }
-   ],
-   "paths": [
-    {
-     "path": "/Yoy0o/geoverse-agent-hub",
-     "title": "Overview",
-     "count": 1,
-     "uniques": 1
-    },
-    {
-     "path": "/Yoy0o/geoverse-agent-hub/blob/main/docs/P1-STAGE-BRIEFS.md",
-     "title": "/blob/main/docs/P1-STAGE-BRIEFS.md",
-     "count": 1,
-     "uniques": 1
-    }
-   ]
+   "referrers": [],
+   "paths": []
   },
   "hydrosim-web": {
    "url": "https://github.com/Yoy0o/hydrosim-web",
@@ -4505,6 +4595,10 @@
      2
     ],
     "2026-12-26": [
+     6,
+     2
+    ],
+    "2026-12-27": [
      0,
      0
     ]
@@ -4695,6 +4789,10 @@
      14
     ],
     "2026-12-26": [
+     7,
+     7
+    ],
+    "2026-12-27": [
      0,
      0
     ]
@@ -5164,6 +5262,21 @@
       65
      ],
      "releaseDownloads": 0
+    },
+    "2026-12-27": {
+     "stars": 6,
+     "forks": 2,
+     "watchers": 0,
+     "openIssues": 6,
+     "views14": [
+      112,
+      43
+     ],
+     "clones14": [
+      188,
+      71
+     ],
+     "releaseDownloads": 0
     }
    },
    "starDates": [],
@@ -5179,7 +5292,7 @@
     },
     {
      "referrer": "github.com",
-     "count": 12,
+     "count": 10,
      "uniques": 4
     },
     {
@@ -5193,19 +5306,19 @@
      "path": "/Yoy0o/hydrosim-web",
      "title": "Overview",
      "count": 68,
-     "uniques": 32
+     "uniques": 33
     },
     {
      "path": "/Yoy0o/hydrosim-web/blob/main/README.zh-CN.md",
      "title": "/blob/main/README.zh-CN.md",
-     "count": 9,
+     "count": 8,
      "uniques": 5
     },
     {
      "path": "/Yoy0o/hydrosim-web/tree/main",
      "title": "/tree/main",
-     "count": 6,
-     "uniques": 5
+     "count": 5,
+     "uniques": 4
     },
     {
      "path": "/Yoy0o/hydrosim-web/commits/main",
@@ -5451,6 +5564,10 @@
      0
     ],
     "2026-12-26": [
+     3,
+     3
+    ],
+    "2026-12-27": [
      0,
      0
     ]
@@ -5641,6 +5758,10 @@
      10
     ],
     "2026-12-26": [
+     3,
+     3
+    ],
+    "2026-12-27": [
      0,
      0
     ]
@@ -6110,6 +6231,21 @@
       73
      ],
      "releaseDownloads": 1
+    },
+    "2026-12-27": {
+     "stars": 3,
+     "forks": 1,
+     "watchers": 0,
+     "openIssues": 1,
+     "views14": [
+      59,
+      15
+     ],
+     "clones14": [
+      610,
+      72
+     ],
+     "releaseDownloads": 1
     }
    },
    "starDates": [],
@@ -6137,8 +6273,8 @@
     {
      "path": "/Yoy0o/TerraView",
      "title": "Overview",
-     "count": 33,
-     "uniques": 11
+     "count": 34,
+     "uniques": 12
     },
     {
      "path": "/Yoy0o/TerraView/tags",
@@ -6192,6 +6328,179 @@
      "path": "/Yoy0o/TerraView/blob/HEAD/docs/api.md",
      "title": "/blob/HEAD/docs/api.md",
      "count": 1,
+     "uniques": 1
+    }
+   ]
+  },
+  "trafficsim-web": {
+   "url": "https://github.com/Yoy0o/trafficsim-web",
+   "description": "Browser-based multi-domain traffic & flow simulation platform — one deterministic kernel, three scenario packs (building pedestrian flow, warehouse equipment, road intersection)",
+   "createdAt": "2026-12-26",
+   "pushedAt": "2026-12-26T15:42:04Z",
+   "archived": false,
+   "hasPages": false,
+   "language": "TypeScript",
+   "languages": {
+    "TypeScript": 633294,
+    "JavaScript": 55869,
+    "CSS": 23435,
+    "HTML": 6566
+   },
+   "views": {
+    "2026-12-13": [
+     0,
+     0
+    ],
+    "2026-12-14": [
+     0,
+     0
+    ],
+    "2026-12-15": [
+     0,
+     0
+    ],
+    "2026-12-16": [
+     0,
+     0
+    ],
+    "2026-12-17": [
+     0,
+     0
+    ],
+    "2026-12-18": [
+     0,
+     0
+    ],
+    "2026-12-19": [
+     0,
+     0
+    ],
+    "2026-12-20": [
+     0,
+     0
+    ],
+    "2026-12-21": [
+     0,
+     0
+    ],
+    "2026-12-22": [
+     0,
+     0
+    ],
+    "2026-12-23": [
+     0,
+     0
+    ],
+    "2026-12-24": [
+     0,
+     0
+    ],
+    "2026-12-25": [
+     0,
+     0
+    ],
+    "2026-12-26": [
+     2,
+     1
+    ],
+    "2026-12-27": [
+     0,
+     0
+    ]
+   },
+   "clones": {
+    "2026-12-13": [
+     0,
+     0
+    ],
+    "2026-12-14": [
+     0,
+     0
+    ],
+    "2026-12-15": [
+     0,
+     0
+    ],
+    "2026-12-16": [
+     0,
+     0
+    ],
+    "2026-12-17": [
+     0,
+     0
+    ],
+    "2026-12-18": [
+     0,
+     0
+    ],
+    "2026-12-19": [
+     0,
+     0
+    ],
+    "2026-12-20": [
+     0,
+     0
+    ],
+    "2026-12-21": [
+     0,
+     0
+    ],
+    "2026-12-22": [
+     0,
+     0
+    ],
+    "2026-12-23": [
+     0,
+     0
+    ],
+    "2026-12-24": [
+     0,
+     0
+    ],
+    "2026-12-25": [
+     0,
+     0
+    ],
+    "2026-12-26": [
+     25,
+     16
+    ],
+    "2026-12-27": [
+     0,
+     0
+    ]
+   },
+   "snapshots": {
+    "2026-12-27": {
+     "stars": 0,
+     "forks": 0,
+     "watchers": 0,
+     "openIssues": 0,
+     "views14": [
+      2,
+      1
+     ],
+     "clones14": [
+      25,
+      16
+     ],
+     "releaseDownloads": 0
+    }
+   },
+   "starDates": [],
+   "forkDates": [],
+   "referrers": [
+    {
+     "referrer": "github.com",
+     "count": 2,
+     "uniques": 1
+    }
+   ],
+   "paths": [
+    {
+     "path": "/Yoy0o/trafficsim-web",
+     "title": "Overview",
+     "count": 2,
      "uniques": 1
     }
    ]
@@ -6395,6 +6704,10 @@
     "2026-12-26": [
      0,
      0
+    ],
+    "2026-12-27": [
+     0,
+     0
     ]
    },
    "clones": {
@@ -6583,6 +6896,10 @@
      0
     ],
     "2026-12-26": [
+     0,
+     0
+    ],
+    "2026-12-27": [
      0,
      0
     ]
@@ -7052,24 +7369,27 @@
       4
      ],
      "releaseDownloads": 0
+    },
+    "2026-12-27": {
+     "stars": 0,
+     "forks": 0,
+     "watchers": 1,
+     "openIssues": 0,
+     "views14": [
+      1,
+      1
+     ],
+     "clones14": [
+      6,
+      4
+     ],
+     "releaseDownloads": 0
     }
    },
    "starDates": [],
    "forkDates": [],
-   "referrers": [
-    {
-     "referrer": "github.com",
-     "count": 1,
-     "uniques": 1
-    }
-   ],
+   "referrers": [],
    "paths": [
-    {
-     "path": "/Yoy0o/webProj",
-     "title": "Overview",
-     "count": 1,
-     "uniques": 1
-    },
     {
      "path": "/yoy0o/webproj",
      "title": "Overview",
@@ -7082,7 +7402,7 @@
    "url": "https://github.com/Yoy0o/Yoy0o",
    "description": "",
    "createdAt": "2026-11-18",
-   "pushedAt": "2026-12-25T09:29:35Z",
+   "pushedAt": "2026-12-26T09:03:07Z",
    "archived": false,
    "hasPages": false,
    "language": "JavaScript",
@@ -7275,6 +7595,10 @@
      0
     ],
     "2026-12-26": [
+     1,
+     1
+    ],
+    "2026-12-27": [
      0,
      0
     ]
@@ -7465,6 +7789,10 @@
      11
     ],
     "2026-12-26": [
+     20,
+     12
+    ],
+    "2026-12-27": [
      0,
      0
     ]
@@ -7934,6 +8262,21 @@
       110
      ],
      "releaseDownloads": 0
+    },
+    "2026-12-27": {
+     "stars": 0,
+     "forks": 0,
+     "watchers": 0,
+     "openIssues": 0,
+     "views14": [
+      26,
+      3
+     ],
+     "clones14": [
+      256,
+      109
+     ],
+     "releaseDownloads": 0
     }
    },
    "starDates": [],
@@ -7965,6 +8308,12 @@
      "uniques": 1
     },
     {
+     "path": "/Yoy0o/Yoy0o/blob/main/stats/charts/repo-TerraView.svg",
+     "title": "/blob/main/stats/charts/repo-TerraView.svg",
+     "count": 2,
+     "uniques": 2
+    },
+    {
      "path": "/Yoy0o/Yoy0o/blob/main/stats/charts/overview.svg",
      "title": "/blob/main/stats/charts/overview.svg",
      "count": 2,
@@ -7991,12 +8340,6 @@
     {
      "path": "/Yoy0o/Yoy0o/blob/main/stats/charts/repo-ENCBridge.svg",
      "title": "/blob/main/stats/charts/repo-ENCBridge.svg",
-     "count": 1,
-     "uniques": 1
-    },
-    {
-     "path": "/Yoy0o/Yoy0o/blob/main/stats/charts/repo-TerraView.svg",
-     "title": "/blob/main/stats/charts/repo-TerraView.svg",
      "count": 1,
      "uniques": 1
     },
@@ -8044,7 +8387,8 @@
     "2026-12-23": 2,
     "2026-12-24": 6,
     "2026-12-25": 9,
-    "2026-12-26": 0
+    "2026-12-26": 1,
+    "2026-12-27": 0
    }
   }
  }
