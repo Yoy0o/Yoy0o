@@ -12,6 +12,11 @@
   <a href="mailto:hio250@163.com"><img alt="邮箱 hio250@163.com" src="https://img.shields.io/badge/email-hio250%40163.com-0f7b6c?style=flat-square" /></a>
 </p>
 
+<p align="center">
+  <a href="film/web.mp4"><img src="film/cover.jpg" width="720" alt="30 秒漫画短片《把世界装进浏览器》，点击播放" /></a><br/>
+  <sub>▶ 30 秒漫画短片《把世界装进浏览器》 · <a href="film/README.md">怎么做的</a></sub>
+</p>
+
 ---
 
 ## 👨‍💻 关于我
