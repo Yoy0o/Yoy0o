@@ -1,4 +1,4 @@
-"""配乐和音效，全部现场合成，没有采样。120 BPM，C 大调，15 小节。python3 src/audio.py → build/mix.wav"""
+"""配乐和音效，全部现场合成，没有采样。120 BPM，C 大调，15 小节，和声是动画歌里常见的“王道进行” F–G–Em–Am。python3 src/audio.py → build/mix.wav"""
 import numpy as np, soundfile as sf, pathlib
 from scipy.signal import butter, sosfilt, fftconvolve
 SR, T = 48000, 30.0; N = int(SR * T); B = .5; rng = np.random.default_rng(3)
@@ -39,68 +39,99 @@ def thud(): x = ax(.25); return np.sin(2 * np.pi * (78 * x + 3.5 * (1 - np.exp(-
 def whoosh(d=.45, up=True): x = np.linspace(0, 1, int(d * SR)); z = rng.standard_normal(len(x)); a, b = filt("band", [300, 1100], z), filt("band", [1400, 5200], z); k = x if up else 1 - x; return (a * (1 - k) + b * k) * np.sin(np.pi * x) ** 2
 def tick(): x = ax(.03); return filt("band", [2200, 7000], rng.standard_normal(len(x))) * np.exp(-x * 190)
 
-# —— 和声：C G Am F，最后落回 C ——
-CH = {"C": (48, [60, 64, 67, 72]), "G": (43, [59, 62, 67, 71]), "Am": (45, [60, 64, 69, 72]), "F": (41, [60, 65, 69, 72]), "Dm": (50, [62, 65, 69, 74])}
-bars = ["C", "C", "C", "G", "Am", "F", "C", "G", "F", "G", "Am", "F", "G", "C", "C"]
+def pulse(f, x, w=.25, n=None):  # 带限脉冲波：游戏机音色
+    y = np.zeros_like(x); f = np.broadcast_to(f, x.shape); ph = np.cumsum(f) / SR; top = int(min(n or 40, 15000 // f.max()))
+    for k in range(1, top + 1): y += np.sin(np.pi * k * w) / k * np.cos(2 * np.pi * k * ph)
+    return y * .7
+def chip(m, d, prev=None):
+    x = ax(d); f = np.full_like(x, hz(m))
+    if prev: f = hz(prev) + (hz(m) - hz(prev)) * np.clip(x / .025, 0, 1)
+    f = f * (1 + .007 * np.sin(2 * np.pi * 6 * x) * np.clip((x - .14) / .1, 0, 1)); return filt("low", 6500, pulse(f, x, .25, 24)) * np.minimum(1, x / .004) * (.55 + .45 * np.exp(-x * 7)) * np.minimum(1, (d - x) / .025).clip(0)
+def blip(m, d=.11): x = ax(d); return filt("low", 5000, pulse(hz(m), x, .5, 12)) * np.exp(-x * 26) * np.minimum(1, x / .002)
+def saw(notes, d):  # 厚合成器和弦
+    x = ax(d); y = np.zeros_like(x)
+    for m in notes:
+        for c in (-.09, 0, .1):
+            f = hz(m + c); p0 = rng.random()
+            for k in range(1, int(min(26, 9000 // f)) + 1): y += np.sin(2 * np.pi * k * (f * x + p0)) / k
+    return filt("high", 180, y) * (.35 + .65 * np.exp(-x * 9)) * np.minimum(1, x / .004) * np.minimum(1, (d - x) / .04).clip(0) / len(notes)
+def snare(): x = ax(.2); return .7 * filt("band", [1400, 8500], rng.standard_normal(len(x))) * np.exp(-x * 22) + .7 * np.sin(2 * np.pi * (190 * x + 1.2 * (1 - np.exp(-x * 40)))) * np.exp(-x * 24)
+def hat(o=0): x = ax(.16 if o else .05); return filt("high", 7500, rng.standard_normal(len(x))) * np.exp(-x * (22 if o else 85))
+def crash(): x = ax(1.4); return filt("high", 4200, rng.standard_normal(len(x))) * np.exp(-x * 3.4)
+
+# —— 和声 ——
+CH = {"C": (36, [60, 64, 67, 72]), "G": (43, [59, 62, 67, 74]), "Am": (45, [60, 64, 69, 72]), "F": (41, [60, 65, 69, 72]), "Em": (40, [59, 64, 67, 71])}
+bars = ["C", "C", "F", "G", "Em", "Am", "F", "G", "Em", "Am", "F", "G", None, "FG", None]
+def groove(t0, c, full, half=False, fill=False):  # 一小节（或半小节）的伴奏
+    root, notes = CH[c]; L = 2 if half else 4
+    for o in np.arange(0, L, .5): put("bass", t0 + o * B, bass(root + (12 if o % 1 else 0), .24), .85)
+    for o in ((0, 1.5) if half else (0, 1.5, 3) if full else (0, 1.5)): put("strum", t0 + o * B, saw(notes, .34), .8, -.12)
+    for k in range(int(L * 4)): put("strum", t0 + k * B / 4, blip([*notes, notes[1] + 12][[0, 2, 1, 3, 2, 4, 3, 1][k % 8]] + 12), .34, .45 * (-1) ** k)
+    for k in range(L):
+        put("drum", t0 + k * B, kick(), 1.0); put("drum", t0 + (k + .5) * B, hat(1), .3, .2); put("drum", t0 + k * B, hat(), .16, .2); put("drum", t0 + (k + .75) * B, hat(), .1, .2)
+        if k % 2 and full: put("drum", t0 + k * B, snare(), .62, .04)
+    if fill:
+        for k, v in enumerate((.3, .4, .5, .62)): put("drum", t0 + (L - 1 + k / 4) * B, snare(), v)
+for i, m in enumerate((72, 76, 79, 84)): put("bell", .5 + i * .06, bell(m), .3)
+for i, m in enumerate((67, 72, 76, 79, 84, 88, 91, 96)): put("strum", 1.0 + i * B / 4, blip(m, .16), .5, .2)
+for k in range(4): put("drum", 1.5 + k * B / 4, snare(), .24 + .1 * k)
 for b, c in enumerate(bars):
-    t0 = b * 2; root, notes = CH[c]
-    if b == 0:  # 开场只有几声拨弦
-        for k, m in ((1, 60), (2, 64), (2.5, 67), (3, 72), (3.5, 67)): put("strum", k * B, pluck(m), .55, .1)
-        continue
-    if b == 12:  # 标签页开多了：伴奏停住，只剩越来越快的拨弦
-        q = 0.0; i = 0
-        while q < 1.75: put("strum", t0 + q, pluck([67, 69, 71, 72, 74, 76, 77, 79][i % 8] - 12, .3), .4 + .02 * i, .3 * (-1) ** i); q += max(.09, .27 - i * .016); i += 1
-        continue
-    if b == 14: continue
-    for k, (o, down) in enumerate([(0, 1), (1, 1), (1.5, 0), (2.5, 0), (3, 1), (3.5, 0)]):  # 尤克里里扫弦
-        for j, m in enumerate(notes if down else notes[::-1][:3]): put("strum", t0 + o * B + (.012 if down else .008) * j + rng.uniform(0, .004), pluck(m, .7, .4 if down else .25), .5 if down else .34, -.25)
-    for o, m in ((0, root), (1.5, root + 7), (2, root), (3, root + 12 if b % 2 else root + 7)): put("bass", t0 + o * B, bass(m - 12 if m > 47 else m), .8)
-    for k in range(4):
-        if k % 2 == 0: put("drum", t0 + k * B, kick(), .9)
-        elif b >= 2: put("drum", t0 + k * B, clap(), .5, .06)
-        for h in (0, .5): put("drum", t0 + (k + h) * B, shaker(), .34 if h else .2, .35)
-    if b % 4 == 3: put("drum", t0 + 3.5 * B, clap(), .32); put("drum", t0 + 3.75 * B, clap(), .4)
-# —— 口哨主旋律（拍号, 音, 拍长），从第 3 小节进 ——
-M = [[(0, 79, .5), (.5, 76, .5), (1, 79, .5), (1.5, 84, 1), (3, 83, .5), (3.5, 81, .5)], [(0, 79, 1), (1.5, 74, .5), (2, 76, .5), (2.5, 77, .5), (3, 79, 1)],
-     [(0, 81, .5), (.5, 79, .5), (1, 76, .5), (1.5, 72, 1), (3, 76, .5), (3.5, 79, .5)], [(0, 81, 1.4), (2, 79, .5), (2.5, 77, .5), (3, 76, .5), (3.5, 74, .5)],
-     [(0, 79, .5), (.5, 76, .5), (1, 79, .5), (1.5, 84, 1), (3, 86, .5), (3.5, 84, .5)], [(0, 83, 1), (1.5, 79, .5), (2, 81, .5), (2.5, 83, .5), (3, 86, 1)],
-     [(0, 84, .5), (.5, 81, .5), (1, 77, .5), (1.5, 81, 1), (3, 79, .5), (3.5, 77, .5)], [(0, 79, 1), (1.5, 83, .5), (2, 86, 1), (3, 83, 1)],
-     [(0, 84, .5), (.5, 83, .5), (1, 81, .5), (1.5, 76, 1), (3, 81, .5), (3.5, 84, .5)], [(0, 86, .5), (.5, 84, .5), (1, 81, .5), (1.5, 77, 1), (3, 79, .5), (3.5, 83, .5)]]
+    if c == "FG": groove(26, "F", 1, True); groove(27, "G", 1, True, True)
+    elif c and b: groove(b * 2, c, b > 1, fill=b in (3, 5, 7, 9, 11))
+q = 0.0; i = 0
+while q < 1.7: put("strum", 24 + q, blip([79, 81, 83, 84, 86, 88, 89, 91][i % 8] - 12, .12), .5 + .02 * i, .3 * (-1) ** i); q += max(.09, .27 - i * .016); i += 1  # 标签页开多了：伴奏停住
+for k in range(6): put("drum", 25.25 + k * B / 4, snare(), .14 + .09 * k)
+for t in (4, 8, 12, 16, 20, 26, 29): put("drum", t, crash(), .32, .1)
+# —— 主旋律（拍号, 音, 拍长），从第 3 小节进 ——
+M = {2: [(0, 81, .5), (.5, 84, .5), (1, 81, .5), (1.5, 79, .5), (2, 77, .5), (2.5, 79, .5), (3, 81, 1)], 3: [(0, 83, .75), (.75, 81, .25), (1, 79, .5), (1.5, 74, .5), (2, 79, .5), (2.5, 81, .5), (3, 83, 1)],
+     4: [(0, 84, .5), (.5, 83, .5), (1, 79, .5), (1.5, 76, 1), (2.5, 79, .5), (3, 83, .5), (3.5, 79, .5)], 5: [(0, 81, 1.5), (2, 76, .5), (2.5, 79, .5), (3, 81, .5), (3.5, 83, .5)],
+     6: [(0, 84, .5), (.5, 84, .25), (.75, 83, .25), (1, 81, .5), (1.5, 77, .5), (2, 81, .5), (2.5, 84, .5), (3, 86, 1)], 7: [(0, 86, .75), (.75, 84, .25), (1, 83, .5), (1.5, 79, .5), (2, 83, .5), (2.5, 86, .5), (3, 88, 1)],
+     8: [(0, 88, .5), (.5, 86, .5), (1, 83, .5), (1.5, 79, 1), (2.5, 83, .5), (3, 86, .5), (3.5, 83, .5)], 9: [(0, 84, 1.5), (2, 81, .5), (2.5, 83, .5), (3, 84, .5), (3.5, 86, .5)],
+     10: [(0, 88, .5), (.5, 86, .5), (1, 84, .5), (1.5, 81, 1), (2.5, 84, .5), (3, 86, .5), (3.5, 84, .5)], 11: [(0, 83, .5), (.5, 84, .5), (1, 86, .5), (1.5, 83, .5), (2, 86, .5), (2.5, 88, .5), (3, 91, 1)],
+     13: [(0, 93, .5), (.5, 91, .5), (1, 88, .5), (1.5, 84, .5), (2, 86, .5), (2.5, 88, .5), (3, 91, 1)]}
 prev = None
-for i, bar in enumerate(M):
-    for o, m, d in bar: put("lead", (2 + i) * 2 + o * B, whistle(m, d * B + .03, prev), .5, .05); prev = m
-    if i >= 4:
-        for o, m, d in bar: put("bell", (2 + i) * 2 + o * B, bell(m), .16, .3)
-for o, m, d in [(0, 84, .5), (.5, 88, .5), (1, 84, .5), (1.5, 79, 1), (2.5, 81, .5), (3, 83, .5), (3.5, 79, .5)]: put("lead", 26 + o * B, whistle(m, d * B + .03), .52, .05); put("bell", 26 + o * B, bell(m), .22, .3)
+for b, bar in M.items():
+    for o, m, d in bar:
+        put("lead", b * 2 + o * B, chip(m, d * B * .94, prev), .5, .05); prev = m
+        if b >= 6: put("bell", b * 2 + o * B, bell(m), .2, .3)
+        if b >= 10: put("lead", b * 2 + o * B, chip(m - 12, d * B * .94), .22, -.3)
 # 结尾：当、当、当——
-for t, v in ((28, .8), (28.5, .8), (29, 1.0)):
-    n = [48, 55, 60, 64, 67, 72] if t != 28.5 else [43, 55, 59, 62, 67, 71]
-    for j, m in enumerate(n): put("strum", t + j * .01, pluck(m, 1.0 if t > 28.9 else .4), .6 * v, -.1)
-    put("bass", t, bass(36 if t != 28.5 else 43, .8), .9 * v); put("drum", t, kick(), v); put("drum", t, clap(), .55 * v)
+for t, c, v in ((28, "C", .85), (28.5, "G", .85), (29, "C", 1.0)):
+    root, n = CH[c]; put("strum", t, saw([*n, n[0] + 12], .3 if t < 29 else .95), 1.1 * v); put("bass", t, bass(root, .3 if t < 29 else .9), v); put("drum", t, kick(), v); put("drum", t, snare(), .7 * v); put("lead", t, chip({28: 88, 28.5: 86, 29: 96}[t], .28 if t < 29 else .8), .5)
 for j, m in enumerate((84, 88, 91, 96)): put("bell", 29 + j * .03, bell(m, 1), .3)
 
 # —— 音效，时刻和 film.js 对应 ——
 F = lambda t, y, v, pan=0: put("fx", t, y, v, pan)
+def don(): x = ax(.6); return np.tanh(2.2 * np.sin(2 * np.pi * (64 * x + 4.5 * (1 - np.exp(-x * 22)))) * np.exp(-x * 7)) + .35 * filt("band", [500, 3000], rng.standard_normal(len(x))) * np.exp(-x * 45)  # 太鼓“咚”
+def slash(): x = ax(.3); z = rng.standard_normal(len(x)); return (filt("band", [2500, 9000], z) * np.exp(-((x - .08) / .045) ** 2) + .4 * filt("band", [800, 2500], z) * np.exp(-((x - .13) / .05) ** 2))  # 斜切“唰”
+def quack(): x = ax(.2); f = 330 - 420 * x; return filt("band", [500, 2600], np.tanh(4 * np.sin(2 * np.pi * np.cumsum(f) / SR)) * (1 + .6 * np.sin(2 * np.pi * 55 * x))) * np.minimum(1, x / .012) * np.minimum(1, (.2 - x) / .06)
+def gaan(): x = ax(.8); return sum(np.sin(2 * np.pi * hz(m) * x) * np.exp(-x * 5) + .5 * np.sin(2 * np.pi * hz(m) * 2.76 * x) * np.exp(-x * 9) for m in (46, 52, 58)) / 3  # 大受打击
+def achoo():  # 吸气—喷嚏
+    a = ax(.2); b = ax(.26); z = rng.standard_normal(len(a) + len(b)); y1 = filt("band", [900, 2600], z[:len(a)]) * (a / .2) ** 2 * .5; v = np.sin(2 * np.pi * (420 * b - 300 * b * b)) * np.exp(-b * 14) * .5; y2 = filt("band", [1300, 7000], z[len(a):]) * np.exp(-b * 13) + v; return np.r_[y1, y2]
+def kira(t, v=.1, pan=.2):
+    for i, m in enumerate((96, 100, 103, 108)): F(t + i * .045, bell(m, .6), v, pan)
 for i in range(9): F(.0 + i * .05 + rng.uniform(0, .015), tick(), .5)
-LAND = [.5, 4, 8, 12, 16, 20, 24]
-for i, t in enumerate(LAND):
-    F(t, thud(), .8, .25); F(t + .01, pop(300 + i * 25), .35, .25)
-    if i: F(t - .5, boing(), .3, .25); F(t - .32, whoosh(.36, False), .3, .1); F(t - .3, pop(620 + i * 40, .1), .3, -.4 + i * .1)
+for i, t in enumerate([.5, 4, 8, 12, 16, 20, 24]):
+    F(t, don(), .85, .1)
+    if i: F(t - .46, boing(), .22, .25); F(t - .3, slash(), .75, 0); F(t - .3, pop(620 + i * 40, .1), .25, -.4 + i * .1)
 for i in range(4): F(.72 + i * .09, pop(480 + i * 60), .22, .3)
-F(2.98, whoosh(.5), .18, .2)
-for i in range(26): F(5.0 + i * .042 + rng.uniform(0, .03), pop(1500 + rng.uniform(-300, 700), .05), .05, rng.uniform(-.3, .8))  # 雨点
+INS = [2.1, 6, 8.75, 10.1, 13, 17, 20.5, 24.3]
+for t in INS: F(t - .02, slash(), .4, -.5)
+kira(2.2, .1, -.3); kira(2.62, .08, .3); kira(20.75, .1, -.3); kira(23.32, .12); kira(26.2, .12); kira(27.2, .08, .4)
+for i in range(26): F(5.0 + i * .036 + rng.uniform(0, .03), pop(1500 + rng.uniform(-300, 700), .05), .05, rng.uniform(-.3, .8))  # 雨点
 for i, m in enumerate((88, 91, 95, 96, 100)): F(6.05 + i * .13, bell(m, .8), .07, .4)  # 雪
-z = rng.standard_normal(int(3.2 * SR)); x = np.linspace(0, 1, len(z)); w = filt("band", [250, 1300], z) * np.minimum(1, x / .06) * (1 - x) ** 1.3 * (1 + .4 * np.sin(2 * np.pi * 1.7 * x * 3.2)); F(8.5, w, .5, .2)  # 水
-F(8.0, whoosh(.4, False), .35, .2); F(8.42, whoosh(.35), .3, .1)
-for t in (9.6, 10.6): F(t, pop(900, .08), .16, .5); F(t + .09, pop(1050, .08), .16, .5)  # 小黄鸭
+F(6.55, achoo(), .75, -.3)
+z = rng.standard_normal(int(3 * SR)); x = np.linspace(0, 1, len(z)); w = filt("band", [250, 1300], z) * np.minimum(1, x / .06) * (1 - x) ** 1.3 * (1 + .4 * np.sin(2 * np.pi * 1.7 * x * 3)); F(8.5, w, .5, .2); F(8.48, don(), .7, .2)  # 开闸、水
+F(8.92, gaan(), .4, -.2); F(10.35, quack(), .5, -.3); F(10.62, quack(), .35, -.3)
 def horn(a, b, d=.16): x = ax(d); return np.tanh(2 * (np.sin(2 * np.pi * a * x) + np.sin(2 * np.pi * b * x))) * np.minimum(1, x / .01) * np.minimum(1, (d - x) / .02)
-F(13.25, horn(440, 554), .07, -.2); F(13.5, horn(440, 554, .24), .07, -.2); F(14.75, horn(392, 494, .2), .05, .6)
-for i in range(6): F(12.05 + i * .06, pop(360 + i * 55), .14, .3); F(16.03 + i * .05, pop(420 + i * 50), .14, .3)
-for t in (17, 18, 18.5): F(t, bell(91, .25), .05, .5); F(t + .1, bell(96, .3), .05, .5)  # 小车“滴滴”
-for i in range(6): F(20.5 + i * .5, thud(), .75, .25); F(20.5 + i * .5, pop(330 * 2 ** ([0, 2, 4, 5, 7, 9][i] / 12), .16), .4, .25)
-F(23.35, pop(700), .3, .25)
-for i in range(11): F(24.25 + (i * .2 if i < 4 else i * .11 + .4), pop(440 * 2 ** (i / 12), .1), .3, -.3 + i * .1)  # 标签页
-F(26, whoosh(.9), .3); F(26.0, thud(), .8)
+F(13.25, horn(440, 554), .09, .4); F(13.5, horn(440, 554, .24), .09, .4); F(14.75, horn(392, 494, .5), .07, .1)
+for i in range(9): F(13.08 + i * .125, tick(), .45, -.4)  # 嗒嗒嗒
+for i in range(4): F(12.05 + i * .07, pop(360 + i * 55), .12, .3)
+for i in range(3): F(16.3 + i * .12, slash(), .35, .2)
+F(17.15, whoosh(.6), .45, -.3); F(17.55, pop(700), .2, .3)
+for i in range(6): F(20.5 + i * .5, thud(), .75, .25); F(20.5 + i * .5, pop(330 * 2 ** ([0, 2, 4, 5, 7, 9][i] / 12), .16), .4, .25); F(20.5 + i * .5, tick(), .6, .25)
+for i in range(11): F(24.25 + (i * .2 if i < 4 else i * .11 + .4), pop(440 * 2 ** (i / 12), .1), .32, -.3 + i * .1)  # 标签页
+F(25.55, whoosh(.45), .4); F(26.0, don(), 1.0)
 for i in range(11): F(26.04 + i * .05, pop(400 + i * 45, .1), .16, .1 + i * .06)
 
 # —— 混音 ——
@@ -108,7 +139,7 @@ ir = rng.standard_normal((int(.9 * SR), 2)) * np.exp(-ax(.9) * 6)[:, None]; ir =
 rev = lambda x, k: x + k * np.stack([fftconvolve(x[:, c], ir[:, c])[:N] for c in (0, 1)], 1)
 nrm = lambda x: x / (np.sqrt((x ** 2).mean()) + 1e-9)
 bus["strum"] = np.stack([filt("high", 160, bus["strum"][:, c]) for c in (0, 1)], 1)
-lv = dict(strum=.050, bass=.040, lead=.026, bell=.012, drum=.038, fx=.036); wet = dict(strum=.12, bass=0, lead=.3, bell=.35, drum=.06, fx=.12)
+lv = dict(strum=.030, bass=.036, lead=.032, bell=.011, drum=.044, fx=.036); wet = dict(strum=.16, bass=0, lead=.2, bell=.35, drum=.05, fx=.12)
 mix = sum(rev(nrm(bus[k]) * lv[k], wet[k]) for k in bus); mix = np.tanh(mix * 2.6) / 1.15
 e = int(.35 * SR); mix[-e:] *= np.linspace(1, 0, e)[:, None]; mix *= .62 / np.abs(mix).max()
 out = pathlib.Path(__file__).resolve().parent.parent / "build"; out.mkdir(exist_ok=True); sf.write(out / "mix.wav", mix.astype(np.float32), SR)

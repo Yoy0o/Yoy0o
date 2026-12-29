@@ -1,8 +1,12 @@
 # 把世界装进浏览器
 
-30 秒个人介绍短片，1920×1080，60 帧，有配乐，没有旁白。成片：[`把世界装进浏览器.mp4`](把世界装进浏览器.mp4)
+30 秒个人介绍短片，漫画风，1920×1080，30 帧，有配乐，没有旁白。成片：[`把世界装进浏览器.mp4`](把世界装进浏览器.mp4)
 
-一枚小图钉代表 Gary，每跳一下就多开一个浏览器标签页。
+一枚戴围巾的小图钉代表 Gary，每跳一下就多开一个浏览器标签页，也就翻过一页漫画。
+
+- 画面：赛璐璐平涂、墨线描边、阴影网点（`src/toon.js`）；表情、气泡、拟声字、集中线（`src/comic.js`）；左下角的特写格是另搭的小舞台。
+- 音乐：和声是动画歌里常见的“王道进行” F–G–Em–Am，全部由代码合成（`src/audio.py`）。
+- 气泡和拟声字是配的戏；水、车、行人和仓库小车的运动仍是求解器算出来的。
 
 | 时间 | 标签页 | 画面 | 数据从哪来 |
 | --- | --- | --- | --- |
@@ -24,10 +28,10 @@
 npm install
 node src/record.mjs ../../hydrosim-web ../../trafficsim-web   # 可选：重录 data/，两个仓库要先 npm ci
 python3 src/audio.py            # 配乐和音效，全部由代码合成
-node src/render.mjs             # 1800 帧，约 2.5 分钟
+node src/render.mjs             # 900 帧，约 1.5 分钟
 bash src/encode.sh
 ```
 
-只看几个时刻：`node src/render.mjs still 5 9.4`，图在 `build/s/`。文案、配色和时间都在 `src/film.js` 各场景的开头。
+只看几个时刻：`node src/render.mjs still 5 9.4`，图在 `build/s/`。文案、配色和时间在 `src/film.js` 各场景的开头，气泡、拟声字和特写格在同一文件的 `FX` 表里。
 
 字体：得意黑 Smiley Sans、JetBrains Mono，均为 OFL，许可见 `src/fonts/`。
