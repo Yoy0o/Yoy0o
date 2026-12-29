@@ -13,8 +13,8 @@
 </p>
 
 <p align="center">
-  <a href="film/web.mp4"><img src="film/cover.jpg" width="720" alt="30 秒漫画短片《把世界装进浏览器》，点击播放" /></a><br/>
-  <sub>▶ 30 秒漫画短片《把世界装进浏览器》 · <a href="film/README.md">怎么做的</a></sub>
+  <a href="film/README.md"><img src="film/preview.webp" width="720" alt="30 秒漫画短片《把世界装进浏览器》" /></a><br/>
+  <sub>30 秒漫画短片《把世界装进浏览器》 · <a href="https://github.com/Yoy0o/Yoy0o/raw/main/film/web.mp4">下载有声版（9.4 MB）</a> · <a href="film/README.md">怎么做的</a></sub>
 </p>
 
 ---
