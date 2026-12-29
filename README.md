@@ -46,12 +46,12 @@
 | 仓库 | 简介 | 技术 |
 | --- | --- | --- |
 | [geoverse-precise](https://github.com/GeoVerseLabs/geoverse-precise) | 椭球精度的浏览器端空间分析库，可直接替换 turf.js（覆盖全部 184 个导出），支持 CGCS2000 / GCJ-02 / BD-09 · [在线演示](https://geoverselabs.github.io/geoverse-precise/) | Rust · WASM |
-| [geoverse-line-finder](https://github.com/GeoVerseLabs/geoverse-line-finder) | 零依赖的 GeoJSON 路网路径规划库，支持 A\* / Dijkstra / ALT 和多楼层室内路径 · [Playground](https://geoverselabs.github.io/geoverse-line-finder/) | TypeScript |
-| [geoverse-map-server](https://github.com/GeoVerseLabs/geoverse-map-server) | 单个 Go 二进制，把 PostGIS / MySQL / PMTiles / GeoJSON 等数据发布为 MVT、WMTS、OGC API 和 MCP 服务 | Go |
-| [geoverse-cn-coding](https://github.com/GeoVerseLabs/geoverse-cn-coding) | 轻量的中国地址编码服务：地址解析、正向 / 逆地理编码、坐标转换，只需一个进程加一个 SQLite 文件 | Python · SQLite |
+| [geoverse-line-finder](https://github.com/GeoVerseLabs/geoverse-line-finder) | 零依赖的 GeoJSON 路网路径规划库：A\* / 双向 Dijkstra / ALT 可切换，支持起终点吸附、多途经点和多楼层室内路径 · [在线示例](https://geoverselabs.github.io/geoverse-line-finder/) · npm [`geoverse-line-finder`](https://www.npmjs.com/package/geoverse-line-finder) | TypeScript |
+| [geoverse-map-server](https://github.com/GeoVerseLabs/geoverse-map-server) | 单个 Go 二进制，把 PostGIS / MySQL / PMTiles / GeoJSON 等数据发布为 MVT、WMTS、OGC API 和 MCP 服务；自带数据源管理界面，内置最短路径、等时圈、路径匹配、聚类算法 | Go |
+| [geoverse-cn-coding](https://github.com/GeoVerseLabs/geoverse-cn-coding) | 轻量的中国地址编码服务：地址解析、正向 / 逆地理编码、坐标转换，只需一个进程加一个 SQLite 文件；带数据管理界面、API Key 鉴权和 MCP 接入 | Python · SQLite |
 | [geoverse-sar](https://github.com/GeoVerseLabs/geoverse-sar) | AI 原生的空间应用运行时，UI、工具调用、Agent 与 MCP 共用同一个受管控的内核（技术预览） | TypeScript |
 | [geoverse-skills](https://github.com/GeoVerseLabs/geoverse-skills) | 面向 AI Agent 的空间技能，生成货架、库位、展位等确定性区域布局，附带 MCP App | TypeScript · MCP |
-| [mybatis-plus-geometry](https://github.com/GeoVerseLabs/mybatis-plus-geometry) | 打通 MyBatis Plus 与 JTS 几何类型的 Spring Boot Starter（MySQL / PostGIS） | Java |
+| [mybatis-plus-geometry](https://github.com/GeoVerseLabs/mybatis-plus-geometry) | 打通 MyBatis Plus 与 JTS 几何类型的 Spring Boot Starter（MySQL / PostGIS），提供 51 个跨库空间函数和 GeoJSON 序列化 | Java |
 
 ---
 
@@ -59,11 +59,12 @@
 
 | 仓库 | 简介 | 技术 |
 | --- | --- | --- |
-| [TerraView](https://github.com/Yoy0o/TerraView) | WebGPU 优先的三维地球 SDK：从全球视角无缝进入建筑、楼层、房间，支持全球地形、物理大气、3D Tiles、高斯泼溅与室内 / BIM 浏览 · npm [`terra-viewer`](https://www.npmjs.com/package/terra-viewer) | three.js · WebGPU |
-| [hydrosim-web](https://github.com/Yoy0o/hydrosim-web) | 浏览器端二维浅水水动力模拟器：WebGPU 计算着色器求解、Three.js 呈现洪水，接入全球 DEM、OSM、ERA5 降雨等开放数据，免安装、无需服务器 | WebGPU · Three.js |
-| [ENCBridge](https://github.com/Yoy0o/ENCBridge) | QGIS 插件：把电子海图（ENC）数据转换成 QGIS 可直接加载、编辑和制图的图层，打通海图数据与通用 GIS 工作流 | QGIS · Python |
-| [Baton](https://github.com/Yoy0o/Baton) | 多系统编排台：一个通用 Agent 通过能力网关调度多个 GIS 类 Web 系统。后端零改动接入，写操作先预览再确认，全程留审计 | AI Agent |
-| [geoverse-agent-hub](https://github.com/Yoy0o/geoverse-agent-hub) | 自托管的 Agent 工作台，汇总各家 coding agent 上报的任务状态、交付回执和成本；支持单容器或 Cloudflare 部署 | Docker · Cloudflare |
+| [TerraView](https://github.com/Yoy0o/TerraView) | WebGPU 优先的三维地球 SDK：从全球视角无缝进入建筑、楼层、房间，支持全球地形、物理大气、体积云与雨雪天气、3D Tiles、高斯泼溅与室内 / BIM 浏览 · [在线演示](https://yoy0o.github.io/TerraView/demo/) · [文档](https://yoy0o.github.io/TerraView/guide/) · npm [`terra-viewer`](https://www.npmjs.com/package/terra-viewer) | three.js · WebGPU |
+| [hydrosim-web](https://github.com/Yoy0o/hydrosim-web) | 浏览器端二维浅水水动力模拟器：WebGPU 计算着色器求解、Three.js 呈现洪水与洋流，支持建筑阻水和闸、涵、泵等水工结构，接入全球 DEM、OSM、ERA5 降雨等开放数据 · [在线演示](https://yoy0o.github.io/hydrosim-web/) | WebGPU · Three.js |
+| [trafficsim-web](https://github.com/Yoy0o/trafficsim-web) | 浏览器端交通与人流仿真平台：同一个确定性内核推演道路交叉口、大型建筑人流和仓储机器人，自带 9 个公开真实数据案例，也能用案例文件接入自己的数据 | TypeScript · Three.js |
+| [ENCBridge](https://github.com/Yoy0o/ENCBridge) | 海图数据转换工具（QGIS 插件 + 命令行）：把未加密的 S-57 / S-101 海图转成 GeoPackage、S-102 水深转成 GeoTIFF，在 QGIS 里按近似海图的样式加载（非航行用途） | QGIS · Python |
+| [Baton](https://github.com/Yoy0o/Baton) | 多系统编排台：一个通用 Agent 通过能力网关调度多个 GIS 类 Web 系统。后端零改动接入，写操作先预览再确认，全程留审计；Agent 还能编排看板视图、操作页面上标注过的控件 | AI Agent |
+| [geoverse-agent-hub](https://github.com/Yoy0o/geoverse-agent-hub) | 自托管的 Agent 工作台，汇总各家 coding agent 上报的任务状态、交付回执和成本，并可从网页或手机派发任务；支持单容器或 Cloudflare 部署 | Docker · Cloudflare |
 | [webProj](https://github.com/Yoy0o/webProj) | 早期作品：在 OpenLayers 中扩展定义常见网络地图投影 | OpenLayers |
 
 **也在探索**
