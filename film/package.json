@@ -1,0 +1,9 @@
+{
+  "name": "gary-intro-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node src/render.mjs"
+  },
+  "dependencies": { "three": "^0.187.0", "topojson-client": "^3.1.0", "world-atlas": "^2.0.2" }
+}
