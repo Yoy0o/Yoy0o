@@ -1,6 +1,6 @@
 # 把世界装进浏览器
 
-30 秒个人介绍短片，漫画风，1920×1080，30 帧，有配乐，没有旁白。成片：[`把世界装进浏览器.mp4`](把世界装进浏览器.mp4)；主页 README 用的是压到 10 MB 以内的 [`web.mp4`](web.mp4) 和封面 `cover.jpg`
+30 秒个人介绍短片，漫画风，1920×1080，30 帧，有配乐，没有旁白。成片：[`把世界装进浏览器.mp4`](把世界装进浏览器.mp4)；主页 README 放的是无声动图 [`preview.webp`](preview.webp)（GitHub 不能直接播放仓库里的 MP4），另有压到 10 MB 以内的有声版 [`web.mp4`](web.mp4)
 
 一枚戴围巾的小图钉代表 Gary，每跳一下就多开一个浏览器标签页，也就翻过一页漫画。
 
@@ -30,6 +30,7 @@ node src/record.mjs ../../hydrosim-web ../../trafficsim-web   # 可选：重录 
 python3 src/audio.py            # 配乐和音效，全部由代码合成
 node src/render.mjs             # 900 帧，约 1.5 分钟
 bash src/encode.sh
+ffmpeg -y -i 把世界装进浏览器.mp4 -an -vf "fps=12,scale=720:-2:flags=lanczos" -c:v libwebp_anim -quality 45 -compression_level 5 -loop 0 preview.webp
 ```
 
 只看几个时刻：`node src/render.mjs still 5 9.4`，图在 `build/s/`。文案、配色和时间在 `src/film.js` 各场景的开头，气泡、拟声字和特写格在同一文件的 `FX` 表里。
