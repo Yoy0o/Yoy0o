@@ -116,14 +116,14 @@
 | 仓库 | ★ | ⑂ | 14 天浏览 | 14 天克隆 | 累计浏览 | 下载 | 30 天走势 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | [hydrosim-web](https://github.com/Yoy0o/hydrosim-web) | 6 | 2 | 110 / 47 | 197 / 78 | 356 | 0 | <img src="stats/charts/repo-hydrosim-web.svg" width="120" height="28" alt="hydrosim-web 近 30 天浏览趋势"> |
-| [TerraView](https://github.com/Yoy0o/TerraView) | 4 | 1 | 44 / 15 | 205 / 75 | 278 | 458 | <img src="stats/charts/repo-TerraView.svg" width="120" height="28" alt="TerraView 近 30 天浏览趋势"> |
-| [Baton](https://github.com/Yoy0o/Baton) | 0 | 0 | 9 / 9 | 24 / 14 | 38 | 0 | <img src="stats/charts/repo-Baton.svg" width="120" height="28" alt="Baton 近 30 天浏览趋势"> |
-| [trafficsim-web](https://github.com/Yoy0o/trafficsim-web) | 0 | 0 | 5 / 1 | 35 / 26 | 5 | 0 | <img src="stats/charts/repo-trafficsim-web.svg" width="120" height="28" alt="trafficsim-web 近 30 天浏览趋势"> |
-| [ENCBridge](https://github.com/Yoy0o/ENCBridge) | 0 | 0 | 4 / 4 | 15 / 15 | 17 | 0 | <img src="stats/charts/repo-ENCBridge.svg" width="120" height="28" alt="ENCBridge 近 30 天浏览趋势"> |
-| [webProj](https://github.com/Yoy0o/webProj) | 0 | 0 | 2 / 2 | 6 / 4 | 4 | 0 | <img src="stats/charts/repo-webProj.svg" width="120" height="28" alt="webProj 近 30 天浏览趋势"> |
-| [geoverse-agent-hub](https://github.com/Yoy0o/geoverse-agent-hub) | 0 | 0 | 0 / 0 | 13 / 10 | 5 | 0 | <img src="stats/charts/repo-geoverse-agent-hub.svg" width="120" height="28" alt="geoverse-agent-hub 近 30 天浏览趋势"> |
+| [TerraView](https://github.com/Yoy0o/TerraView) | 4 | 1 | 40 / 16 | 209 / 80 | 281 | 463 | <img src="stats/charts/repo-TerraView.svg" width="120" height="28" alt="TerraView 近 30 天浏览趋势"> |
+| [Baton](https://github.com/Yoy0o/Baton) | 0 | 0 | 9 / 9 | 15 / 15 | 38 | 0 | <img src="stats/charts/repo-Baton.svg" width="120" height="28" alt="Baton 近 30 天浏览趋势"> |
+| [trafficsim-web](https://github.com/Yoy0o/trafficsim-web) | 0 | 0 | 5 / 1 | 36 / 27 | 5 | 0 | <img src="stats/charts/repo-trafficsim-web.svg" width="120" height="28" alt="trafficsim-web 近 30 天浏览趋势"> |
+| [ENCBridge](https://github.com/Yoy0o/ENCBridge) | 0 | 0 | 4 / 4 | 16 / 16 | 17 | 0 | <img src="stats/charts/repo-ENCBridge.svg" width="120" height="28" alt="ENCBridge 近 30 天浏览趋势"> |
+| [webProj](https://github.com/Yoy0o/webProj) | 0 | 0 | 3 / 3 | 6 / 4 | 5 | 0 | <img src="stats/charts/repo-webProj.svg" width="120" height="28" alt="webProj 近 30 天浏览趋势"> |
+| [geoverse-agent-hub](https://github.com/Yoy0o/geoverse-agent-hub) | 0 | 0 | 0 / 0 | 14 / 11 | 5 | 0 | <img src="stats/charts/repo-geoverse-agent-hub.svg" width="120" height="28" alt="geoverse-agent-hub 近 30 天浏览趋势"> |
 
-<sub>浏览 / 克隆为「次数 / 独立访客」；累计浏览自 2026-11-10 开始采集；下载为 Release 附件与 npm 下载合计。每日由 GitHub Actions 自动更新 · 最近更新 2026-12-29</sub>
+<sub>浏览 / 克隆为「次数 / 独立访客」；累计浏览自 2026-11-10 开始采集；下载为 Release 附件与 npm 下载合计。每日由 GitHub Actions 自动更新 · 最近更新 2026-12-30</sub>
 
 <!-- STATS:END -->
 
